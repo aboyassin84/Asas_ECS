@@ -16,8 +16,8 @@ class UserSeeder extends Seeder
         // إنشاء المستخدم الأول مع الصلاحيات
         $user = User::create([
             'name' => 'Aboyassin',
-            'email' => 'aboyassin.19847@gmail.com',
-            'password' => '123456789',
+            'email' => 'aboyassin.coding@gmail.com',
+            'password' => '1234567891',
             'status' => 'active',
             'role' => 'admin',
             'created_at' => now(),
