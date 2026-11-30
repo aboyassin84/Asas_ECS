@@ -1,0 +1,55 @@
+[18-Mar-2025 23:07:06 UTC] PHP Fatal error:  Cannot use App\Models\Category as Category because the name is already in use in /home2/gjtleahu/public_html/Alamer/app/Http/Controllers/ReportsController.php on line 7
+[26-Mar-2025 07:00:01 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[26-Mar-2025 08:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[27-Mar-2025 07:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[27-Mar-2025 08:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[28-Mar-2025 07:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[28-Mar-2025 08:00:01 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[29-Mar-2025 07:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[29-Mar-2025 08:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[30-Mar-2025 06:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[30-Mar-2025 07:00:01 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[31-Mar-2025 06:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[31-Mar-2025 07:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[01-Apr-2025 06:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[01-Apr-2025 07:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[02-Apr-2025 06:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[02-Apr-2025 07:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[03-Apr-2025 06:00:01 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[03-Apr-2025 07:00:01 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[04-Apr-2025 06:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[04-Apr-2025 07:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[05-Apr-2025 06:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[05-Apr-2025 07:00:01 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[06-Apr-2025 06:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[06-Apr-2025 07:00:01 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[07-Apr-2025 06:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[07-Apr-2025 07:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[08-Apr-2025 06:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[08-Apr-2025 07:00:01 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[09-Apr-2025 06:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[09-Apr-2025 07:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[10-Apr-2025 06:00:01 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[10-Apr-2025 07:00:01 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[11-Apr-2025 06:00:01 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[11-Apr-2025 07:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[12-Apr-2025 06:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[12-Apr-2025 07:00:01 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[13-Apr-2025 06:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[13-Apr-2025 07:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[14-Apr-2025 06:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[14-Apr-2025 07:00:02 UTC] PHP Warning:  JIT is incompatible with third party extensions that setup user opcode handlers. JIT disabled. in Unknown on line 0
+[14-Apr-2025 13:43:55 UTC] PHP Fatal error:  Trait "App\Models\HasRoles" not found in /home2/gjtleahu/public_html/Alamer/app/Models/User.php on line 11
+[14-Apr-2025 13:44:49 UTC] PHP Fatal error:  Trait "App\Models\HasRoles" not found in /home2/gjtleahu/public_html/Alamer/app/Models/User.php on line 11
+[14-Apr-2025 13:44:57 UTC] PHP Fatal error:  Trait "App\Models\HasRoles" not found in /home2/gjtleahu/public_html/Alamer/app/Models/User.php on line 11
+[14-Apr-2025 13:45:05 UTC] PHP Fatal error:  Trait "App\Models\HasRoles" not found in /home2/gjtleahu/public_html/Alamer/app/Models/User.php on line 11
+[14-Apr-2025 13:45:10 UTC] PHP Fatal error:  Trait "App\Models\HasRoles" not found in /home2/gjtleahu/public_html/Alamer/app/Models/User.php on line 11
+[14-Apr-2025 13:45:16 UTC] PHP Fatal error:  Trait "App\Models\HasRoles" not found in /home2/gjtleahu/public_html/Alamer/app/Models/User.php on line 11
+[14-Apr-2025 13:45:24 UTC] PHP Fatal error:  Trait "App\Models\HasRoles" not found in /home2/gjtleahu/public_html/Alamer/app/Models/User.php on line 11
+[14-Apr-2025 13:54:02 UTC] PHP Fatal error:  Trait "Spatie\Permission\Traits\HasPermission" not found in /home2/gjtleahu/public_html/Alamer/app/Models/User.php on line 12
+[14-Apr-2025 13:54:48 UTC] PHP Fatal error:  Trait "Spatie\Permission\Traits\HasPermission" not found in /home2/gjtleahu/public_html/Alamer/app/Models/User.php on line 12
+[14-Apr-2025 13:54:53 UTC] PHP Fatal error:  Trait "Spatie\Permission\Traits\HasPermission" not found in /home2/gjtleahu/public_html/Alamer/app/Models/User.php on line 12
+[14-Apr-2025 13:55:03 UTC] PHP Fatal error:  Trait "Spatie\Permission\Traits\HasPermission" not found in /home2/gjtleahu/public_html/Alamer/app/Models/User.php on line 12
+[14-Apr-2025 13:55:19 UTC] PHP Fatal error:  Trait "Spatie\Permission\Traits\HasPermission" not found in /home2/gjtleahu/public_html/Alamer/app/Models/User.php on line 12
+[14-Apr-2025 13:55:45 UTC] PHP Fatal error:  Trait "Spatie\Permission\Traits\HasPermission" not found in /home2/gjtleahu/public_html/Alamer/app/Models/User.php on line 12
+[14-Apr-2025 13:55:58 UTC] PHP Fatal error:  Trait "Spatie\Permission\Traits\HasPermission" not found in /home2/gjtleahu/public_html/Alamer/app/Models/User.php on line 12

@@ -1,0 +1,48 @@
+# ===== Dependencies =====
+/vendor/
+/node_modules/
+
+# ===== Environment & Sensitive =====
+.env
+.env.backup
+.env.production
+.env.local
+.env.*.local
+auth.json
+Homestead.json
+Homestead.yaml
+/storage/*.key
+
+# ===== Build & Storage Artifacts =====
+/public/build
+/public/hot
+/public/storage
+/storage/pail
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/bootstrap/cache/*
+!/bootstrap/cache/.gitkeep
+
+# ===== Logs & Cache =====
+*.log
+npm-debug.log*
+yarn-error.log*
+.phpunit.result.cache
+.phpunit.cache
+
+# ===== IDE / Editor =====
+.idea/
+.vscode/
+.phpactor.json
+.php_cs.cache
+_ide_helper.php
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Local Database =====
+/database/*.sqlite
+/database/*.sqlite-*
