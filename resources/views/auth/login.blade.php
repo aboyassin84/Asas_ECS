@@ -81,8 +81,29 @@
         .envelope:nth-child(11) { top: 75%; animation-delay: 13s; }
         .envelope:nth-child(12) { top: 90%; animation-delay: 16s; }
 
-        .message-background {
+        .login-fx {
             position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            --hole-x: 50%;
+            --hole-y: 50%;
+            --hole-w: 440px;
+            --hole-h: 640px;
+            -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+            -webkit-mask-repeat: no-repeat;
+            -webkit-mask-size: 100% 100%, var(--hole-w) var(--hole-h);
+            -webkit-mask-position: 0 0, var(--hole-x) var(--hole-y);
+            -webkit-mask-composite: xor;
+            mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+            mask-repeat: no-repeat;
+            mask-size: 100% 100%, var(--hole-w) var(--hole-h);
+            mask-position: 0 0, var(--hole-x) var(--hole-y);
+            mask-composite: exclude;
+        }
+
+        .message-background {
+            position: absolute;
             inset: 0;
             pointer-events: none;
             z-index: 2;
@@ -132,11 +153,12 @@
 
         .login-card {
             position: relative;
+            isolation: isolate;
             width: 100%;
             max-width: 440px;
             padding: 40px 38px 30px;
             border-radius: 22px;
-            background: linear-gradient(180deg, #1b2129 0%, #12161b 55%, #0f1317 100%);
+            background: #12161b linear-gradient(180deg, #1b2129 0%, #12161b 55%, #0f1317 100%);
             border: 1px solid rgba(212, 168, 86, .3);
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, .09),
@@ -159,7 +181,8 @@
             border-radius: 50%;
             background: radial-gradient(closest-side, rgba(0, 0, 0, .65), transparent);
             filter: blur(6px);
-            z-index: -1;
+            z-index: 0;
+            pointer-events: none;
         }
 
         .brand { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 28px; }
@@ -257,20 +280,21 @@
     </style>
 </head>
 <body>
-    <div class="envelope envelope-right"><i class="fas fa-envelope"></i></div>
-    <div class="envelope envelope-right"><i class="fas fa-envelope"></i></div>
-    <div class="envelope envelope-right"><i class="fas fa-envelope"></i></div>
-    <div class="envelope envelope-right"><i class="fas fa-envelope"></i></div>
-    <div class="envelope envelope-right"><i class="fas fa-envelope"></i></div>
-    <div class="envelope envelope-right"><i class="fas fa-envelope"></i></div>
-    <div class="envelope envelope-left"><i class="fas fa-envelope"></i></div>
-    <div class="envelope envelope-left"><i class="fas fa-envelope"></i></div>
-    <div class="envelope envelope-left"><i class="fas fa-envelope"></i></div>
-    <div class="envelope envelope-left"><i class="fas fa-envelope"></i></div>
-    <div class="envelope envelope-left"><i class="fas fa-envelope"></i></div>
-    <div class="envelope envelope-left"><i class="fas fa-envelope"></i></div>
-
-    <div class="message-background" id="messageBackground"></div>
+    <div class="login-fx" id="loginFx" aria-hidden="true">
+        <div class="envelope envelope-right"><i class="fas fa-envelope"></i></div>
+        <div class="envelope envelope-right"><i class="fas fa-envelope"></i></div>
+        <div class="envelope envelope-right"><i class="fas fa-envelope"></i></div>
+        <div class="envelope envelope-right"><i class="fas fa-envelope"></i></div>
+        <div class="envelope envelope-right"><i class="fas fa-envelope"></i></div>
+        <div class="envelope envelope-right"><i class="fas fa-envelope"></i></div>
+        <div class="envelope envelope-left"><i class="fas fa-envelope"></i></div>
+        <div class="envelope envelope-left"><i class="fas fa-envelope"></i></div>
+        <div class="envelope envelope-left"><i class="fas fa-envelope"></i></div>
+        <div class="envelope envelope-left"><i class="fas fa-envelope"></i></div>
+        <div class="envelope envelope-left"><i class="fas fa-envelope"></i></div>
+        <div class="envelope envelope-left"><i class="fas fa-envelope"></i></div>
+        <div class="message-background" id="messageBackground"></div>
+    </div>
 
     <div class="login-container">
         <main class="login-card">
@@ -399,9 +423,26 @@
             });
         })();
 
+        function punchCardHole() {
+            const fx = document.getElementById('loginFx');
+            const card = document.querySelector('.login-card');
+            if (!fx || !card) return;
+            const r = card.getBoundingClientRect();
+            const pad = 10;
+            fx.style.setProperty('--hole-x', Math.round(r.left - pad) + 'px');
+            fx.style.setProperty('--hole-y', Math.round(r.top - pad) + 'px');
+            fx.style.setProperty('--hole-w', Math.round(r.width + pad * 2) + 'px');
+            fx.style.setProperty('--hole-h', Math.round(r.height + pad * 2) + 'px');
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            punchCardHole();
             createFloatingMessages();
             setInterval(createFloatingMessages, 18000);
+            window.addEventListener('resize', punchCardHole);
+            if (window.ResizeObserver) {
+                new ResizeObserver(punchCardHole).observe(document.querySelector('.login-card'));
+            }
         });
     </script>
 </body>
