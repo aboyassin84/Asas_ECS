@@ -19,6 +19,7 @@ return [
     'name' => env('APP_NAME', 'منظومة المراسلات الإلكترونية'),
     'company_name' => env('APP_COMPANY_NAME', 'شركة أساس للتطوير العقاري'),
     'company_name_en' => env('APP_COMPANY_NAME_EN', 'ASAS Real Estate Development'),
+    'public_url' => env('APP_PUBLIC_URL', 'https://ecs.asas-estates.com'),
 
 
     /*

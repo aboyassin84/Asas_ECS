@@ -8,6 +8,7 @@
     <meta http-equiv="Content-Language" content="{{ app()->getLocale() }}">
 
     <title>@yield('title', config('app.name', 'Laravel'))</title>
+    @include('layouts.meta-share')
     <link rel="icon" href="{{ asset('img/asas-logo.jpg') }}" type="image/jpeg">
 
 
