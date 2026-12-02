@@ -5,7 +5,6 @@
     <div class="dashboard-container">
         <div class="card-body" id="container">
             
-            <!-- الهيدر الرئيسي -->
             <div class="dashboard-header fade-in">
                 <div class="header-content">
                     <div class="company-brand">
@@ -13,6 +12,7 @@
                             <img src="{{ asset('img/asas-logo.jpg') }}" class="company-logo" alt="{{ config('app.company_name') }}">
                         </div>
                         <div class="company-info">
+                            <span class="dash-kicker">ECS · منظومة المراسلات</span>
                             <h1 class="company-name-ar">{{ config('app.company_name') }}</h1>
                             <h2 class="company-name-en">{{ config('app.company_name_en') }}</h2>
                         </div>
@@ -30,6 +30,12 @@
                             </div>
                         @endif
                     </div>
+                </div>
+                <div class="dash-quick">
+                    <a href="{{ route('documents.inbox') }}"><i class="fas fa-inbox"></i> الوارد</a>
+                    <a href="{{ route('documents.sent') }}"><i class="fas fa-paper-plane"></i> الصادر</a>
+                    <a href="{{ route('documents.memo.create') }}"><i class="fas fa-file-signature"></i> مذكرة</a>
+                    <a href="{{ route('chat.rooms.index') }}"><i class="fas fa-comments"></i> المحادثة</a>
                 </div>
             </div>
 
@@ -1025,6 +1031,16 @@
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
 
+        .dash-kicker {
+            display: none;
+            font-size: 11px;
+            letter-spacing: .12em;
+            color: #f0d39a;
+            font-weight: 700;
+        }
+        .dash-quick {
+            display: none;
+        }
         .company-name-ar {
             font-size: 2rem;
             font-weight: 800;
@@ -1583,69 +1599,123 @@
 
         @media (max-width: 768px) {
             .dashboard-container {
-                padding: 8px 2px 90px;
+                padding: 8px 10px 110px;
             }
 
             .dashboard-header {
-                padding: 16px 14px;
-                margin-bottom: 14px;
-                border-radius: 16px;
-                background: linear-gradient(135deg, #12161b 0%, #1b2129 70%);
-                border-bottom: 3px solid #d4a856;
+                padding: 14px 14px 12px;
+                margin-bottom: 12px;
+                border-radius: 18px;
+                background: linear-gradient(160deg, #12161b 0%, #1b2129 72%);
+                border: 1px solid rgba(212,168,86,.28);
+                box-shadow: none;
             }
 
             .header-content {
-                flex-direction: column;
-                gap: 12px;
-                text-align: center;
+                flex-direction: row;
+                gap: 10px;
+                text-align: right;
                 align-items: center;
             }
 
             .company-brand {
-                flex-direction: column;
+                flex-direction: row;
+                align-items: center;
                 gap: 10px;
+                min-width: 0;
             }
+            .company-info { min-width: 0; }
 
             .company-logo {
-                height: 52px;
-                max-width: 140px;
+                height: 44px;
+                width: 44px;
+                max-width: 44px;
+                object-fit: cover;
+                padding: 0;
+                border-radius: 12px;
             }
 
+            .dash-kicker { display: block; margin-bottom: 2px; }
             .company-name-ar {
-                font-size: 1.15rem;
+                font-size: 1rem;
+                line-height: 1.3;
             }
-
-            .company-name-en {
-                font-size: 0.85rem;
-            }
+            .company-name-en { display: none; }
 
             .welcome-card {
-                width: 100%;
-                justify-content: center;
-                padding: 10px 14px;
+                display: none;
             }
 
-            .user-name {
-                font-size: 1rem;
+            .dash-quick {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+                margin-top: 12px;
             }
+            .dash-quick a {
+                display: grid;
+                gap: 4px;
+                place-items: center;
+                text-decoration: none;
+                color: #f7e7c1;
+                background: rgba(255,255,255,.06);
+                border: 1px solid rgba(212,168,86,.22);
+                border-radius: 12px;
+                padding: 8px 4px;
+                font-size: 11px;
+                font-weight: 700;
+            }
+            .dash-quick i { color: #d4a856; font-size: 14px; }
 
             .stats-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 10px;
-                margin-bottom: 16px;
+                grid-template-columns: 1fr 1fr !important;
+                gap: 8px;
+                margin-bottom: 12px;
             }
 
             .stat-card {
                 padding: 12px 10px;
-                flex-direction: column;
-                text-align: center;
+                flex-direction: row;
+                text-align: right;
                 gap: 8px;
                 border-radius: 14px;
+                min-height: 78px;
             }
+            .stat-card .card-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+                border-radius: 10px;
+            }
+            .stat-card .card-title { font-size: 12px; margin-bottom: 4px; }
+            .stat-card .card-value { font-size: 1.35rem; }
+            .stat-card .card-subtitle { font-size: 11px; }
+            .stat-card .card-badge,
+            .click-indicator,
+            .section-click-indicator,
+            .item-click-indicator { display: none !important; }
 
+            .chart-container,
+            .categories-sidebar,
+            .documents-card {
+                padding: 14px;
+                border-radius: 16px;
+            }
+            .chart-header,
+            .documents-card .card-header {
+                flex-wrap: wrap;
+                padding: 0;
+                margin-bottom: 12px;
+                gap: 8px;
+            }
+            .chart-title,
+            .documents-card .card-title,
+            .sidebar-title { font-size: 1rem; }
+            .chart-wrapper { height: 180px; }
             .chart-legend {
                 flex-wrap: wrap;
-                justify-content: center;
+                justify-content: flex-start;
+                gap: 8px;
             }
 
             .analytics-section,
@@ -1653,6 +1723,12 @@
                 grid-template-columns: 1fr !important;
                 gap: 12px;
             }
+
+            .document-item {
+                padding: 10px 8px;
+            }
+            .document-title { font-size: 13px; }
+            .document-meta { font-size: 11px; }
 
             .floating-action-container {
                 bottom: 18px;
@@ -1664,6 +1740,10 @@
                 height: 52px;
                 font-size: 1.1rem;
                 background: linear-gradient(135deg, #d4a856, #b88a33);
+            }
+
+            body.pwa-dock-on .floating-action-container {
+                bottom: 78px;
             }
         }
     </style>

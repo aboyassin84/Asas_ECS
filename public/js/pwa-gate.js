@@ -6,6 +6,9 @@
     }
 
     const installBtn = document.getElementById('pwaInstallBtn');
+    const dock = document.getElementById('pwaInstallDock');
+    const dockBtn = document.getElementById('pwaInstallDockBtn');
+    const dockLater = document.getElementById('pwaInstallDockLater');
     const notifyBtn = document.getElementById('pwaNotifyBtn');
     const installHint = document.getElementById('pwaInstallHint');
     const notifyHint = document.getElementById('pwaNotifyHint');
@@ -169,6 +172,67 @@
             gate.hidden = true;
             document.body.style.overflow = '';
         }
+
+        refreshDock();
+    }
+
+    function dockDismissed() {
+        try { return sessionStorage.getItem('ecsInstallDockOff') === '1'; } catch (e) { return false; }
+    }
+
+    function refreshDock() {
+        if (!dock) {
+            return;
+        }
+        const blockingGate = !gate.hidden;
+        const show = !actuallyInstalled() && !dockDismissed() && !blockingGate;
+        dock.hidden = !show;
+        document.body.classList.toggle('pwa-dock-on', show);
+        if (dockBtn) {
+            dockBtn.textContent = deferredPrompt() ? 'تثبيت' : (isIos ? 'طريقة التثبيت' : 'تثبيت');
+        }
+    }
+
+    async function promptInstall() {
+        const prompt = deferredPrompt();
+        if (prompt) {
+            prompt.prompt();
+            const choice = await prompt.userChoice;
+            window.__ecsDeferredPrompt = null;
+            if (choice && choice.outcome === 'accepted') {
+                afterInstalled();
+            } else {
+                refreshUi();
+            }
+            return;
+        }
+        refreshUi();
+        if (firefoxDesktop) {
+            markInstalled();
+            refreshUi();
+            return;
+        }
+        if (isFirefox && isAndroid) {
+            showError('من قائمة فايرفوكس ⋮ اختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية».');
+            return;
+        }
+        const hint = isIos
+            ? 'استخدم Safari: مشاركة → إضافة إلى الشاشة الرئيسية.'
+            : (isFirefox && isAndroid
+                ? 'من قائمة فايرفوكس ⋮ اختر تثبيت أو إضافة إلى الشاشة الرئيسية.'
+                : 'من Chrome أو Edge: أيقونة التثبيت في الشريط أو القائمة ⋮ ثم تثبيت التطبيق.');
+        showError(hint);
+        const dockHint = document.getElementById('pwaDockHint');
+        if (dockHint) {
+            dockHint.textContent = hint;
+        }
+        if (!config.relaxGate && gate.hidden) {
+            gate.hidden = false;
+            notifyStep.hidden = true;
+            installStep.hidden = false;
+            document.body.style.overflow = 'hidden';
+            refreshDock();
+        }
     }
 
     function urlBase64ToUint8Array(base64String) {
@@ -304,33 +368,16 @@
     window.addEventListener('ecs-install-ready', refreshUi);
     window.addEventListener('appinstalled', afterInstalled);
 
-    installBtn.addEventListener('click', async function () {
-        const prompt = deferredPrompt();
-        if (prompt) {
-            prompt.prompt();
-            const choice = await prompt.userChoice;
-            window.__ecsDeferredPrompt = null;
-            if (choice && choice.outcome === 'accepted') {
-                afterInstalled();
-            } else {
-                refreshUi();
-            }
-            return;
-        }
-        refreshUi();
-        if (firefoxDesktop) {
-            markInstalled();
-            refreshUi();
-            return;
-        }
-        if (isFirefox && isAndroid) {
-            showError('من قائمة فايرفوكس ⋮ اختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية».');
-            return;
-        }
-        showError(isIos
-            ? 'استخدم Safari: مشاركة → إضافة إلى الشاشة الرئيسية. بعد الإضافة افتح التطبيق من الأيقونة.'
-            : 'نافذة التثبيت تظهر على Chrome وEdge. من القائمة ⋮ اختر تثبيت التطبيق.');
-    });
+    installBtn.addEventListener('click', promptInstall);
+    if (dockBtn) {
+        dockBtn.addEventListener('click', promptInstall);
+    }
+    if (dockLater) {
+        dockLater.addEventListener('click', function () {
+            try { sessionStorage.setItem('ecsInstallDockOff', '1'); } catch (e) {}
+            refreshDock();
+        });
+    }
 
     notifyBtn.addEventListener('click', function () {
         enableNotifications();

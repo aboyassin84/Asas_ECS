@@ -161,25 +161,11 @@ body.sidebar-mobile-open .app-footer {
     }
 
     .btn-dashboard-creative {
-        left: max(16px, env(safe-area-inset-left, 0px)) !important;
-        bottom: max(18px, env(safe-area-inset-bottom, 0px)) !important;
-        width: 48px !important;
-        height: 48px !important;
-    }
-
-    .dashboard-header .header-content {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 12px;
-    }
-
-    .company-logo {
-        max-width: 140px !important;
-        height: auto !important;
+        display: none !important;
     }
 
     .stats-grid {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: 1fr 1fr;
     }
 }
 

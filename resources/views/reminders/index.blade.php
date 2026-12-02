@@ -17,15 +17,47 @@
         min-height: 100vh;
     }
     .page-header {
-        background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        background: linear-gradient(160deg, #12161b, #1b2129 70%);
         color: white;
-        padding: 2rem 0;
-        border-radius: 0 0 30px 30px;
-        margin-bottom: 2rem;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        padding: 1.4rem 0 1.2rem;
+        border-radius: 0 0 22px 22px;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 8px 24px rgba(18,22,27,.18);
         position: relative;
         overflow: hidden;
+        border-bottom: 3px solid #d4a856;
     }
+    .rem-hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+    .rem-kicker {
+        display: block;
+        font-size: 11px;
+        letter-spacing: .14em;
+        color: #f0d39a;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+    .rem-hero h1 {
+        margin: 0;
+        font-size: 1.65rem;
+        font-weight: 800;
+    }
+    .rem-hero p {
+        margin: 4px 0 0;
+        color: rgba(255,255,255,.72);
+        font-size: 14px;
+    }
+    .rem-hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .floating-alarm { display: none; }
     .page-header::before {
         content: "";
         position: absolute;
@@ -528,6 +560,39 @@
     
     /* تحسين الاستجابة للشاشات الصغيرة */
     @media (max-width: 768px) {
+        .page-header {
+            padding: 14px 0 16px;
+            margin-bottom: 12px;
+            border-radius: 0 0 16px 16px;
+        }
+        .rem-hero {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+        .rem-hero h1 { font-size: 1.2rem; }
+        .rem-hero p { font-size: 12px; }
+        .rem-hero__actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        .rem-hero__actions .btn {
+            width: 100%;
+            justify-content: center;
+            margin: 0 !important;
+            padding: 10px 8px;
+            font-size: 13px;
+            border-radius: 12px;
+        }
+        .page-header::before { display: none; }
+        .filter-section { padding: 12px; border-radius: 14px; }
+        .table-header-enhanced {
+            padding: 12px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+        }
+        .table-header-enhanced h3 { font-size: 1rem; }
         .filter-form {
             grid-template-columns: 1fr 1fr;
             gap: 0.75rem;
@@ -625,20 +690,20 @@
 <div class="card-body" id="container">
     <div class="page-header">
         <div class="container header-content">
-            <div class="d-flex justify-content-between align-items-center">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="floating-alarm">⏰</div>
-                    <div>
-                        <h1 class="mb-1">التنبيهات الشخصية</h1>
-                        <p class="mb-0 opacity-75">إدارة تذكيراتك ومهامك اليومية</p>
-                    </div>
+            <div class="rem-hero">
+                <div class="rem-hero__text">
+                    <span class="rem-kicker">تذكيراتك</span>
+                    <h1>التنبيهات الشخصية</h1>
+                    <p>إدارة تذكيراتك ومهامك اليومية</p>
                 </div>
-                <button class="btn btn-add" data-bs-toggle="modal" data-bs-target="#reminderModal">
-                    <i class="fas fa-plus me-1"></i> إضافة تذكير
-                </button>
-                <a href="{{ route('reminders.notifications') }}" class="btn btn-warning me-2">
-                    <i class="fas fa-bell me-1"></i> تنبيهات المهام
-                </a>
+                <div class="rem-hero__actions">
+                    <button class="btn btn-add" data-bs-toggle="modal" data-bs-target="#reminderModal">
+                        <i class="fas fa-plus me-1"></i> إضافة تذكير
+                    </button>
+                    <a href="{{ route('reminders.notifications') }}" class="btn btn-warning">
+                        <i class="fas fa-bell me-1"></i> تنبيهات المهام
+                    </a>
+                </div>
             </div>
         </div>
     </div>

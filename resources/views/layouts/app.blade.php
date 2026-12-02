@@ -30,11 +30,9 @@
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 
-    <!-- App Styles -->
-    <!--@vite(['resources/css/' . (app()->getLocale() === 'ar' ? 'rtl' : 'ltr') . '.css'])-->
 
     <link rel="stylesheet" href="{{ asset('/assets/css/rtl.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/app-theme.css') }}?v=brand1">
+    <link rel="stylesheet" href="{{ asset('assets/css/app-theme.css') }}?v=dash2">
     <link rel="stylesheet" href="{{ asset('assets/css/app-mobile.css') }}?v=4">
     @include('layouts.prefs')
 </head>
@@ -146,6 +144,12 @@
         filter: blur(16px);
         opacity: 0.8;
         transform: scale(1.1);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .btn-dashboard-creative {
+        display: none !important;
     }
 }
 </style>
