@@ -1,0 +1,196 @@
+.app-shell {
+    min-height: 100dvh;
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+@media (max-width: 991.98px) {
+    .page-hero {
+        padding: 16px 14px 14px;
+    }
+
+    .page-body {
+        padding: 14px 12px;
+        overflow-x: auto;
+    }
+
+    .page-surface,
+    .app-page {
+        border-radius: 14px;
+    }
+
+    .filter-bar {
+        padding: 12px;
+    }
+
+    .filter-bar .row > [class*="col-"],
+    form.row > [class*="col-"] {
+        margin-bottom: 8px;
+    }
+
+    .filter-bar.row > [class*="col-"]:has(input[type="date"]),
+    form.row.g-3 > [class*="col-"]:has(input[type="date"]) {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    .form-control,
+    .form-select,
+    .select2-container .select2-selection--single {
+        min-height: 40px;
+        font-size: 16px !important;
+    }
+
+    .select2-container {
+        width: 100% !important;
+    }
+
+    .choice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-dialog {
+        margin: max(12px, env(safe-area-inset-top, 0px)) 10px 16px;
+        max-width: calc(100% - 20px);
+    }
+
+    .table-responsive,
+    .dataTables_wrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .app-main table,
+    table.dataTable {
+        width: max-content !important;
+        min-width: 100%;
+        table-layout: auto;
+        font-size: 12px;
+    }
+
+    .app-main table th,
+    .app-main table td,
+    table.dataTable th,
+    table.dataTable td {
+        white-space: nowrap !important;
+        word-break: normal;
+        overflow-wrap: normal;
+        padding: 7px 8px !important;
+        vertical-align: middle;
+        font-size: 12px !important;
+        line-height: 1.4;
+    }
+
+    .app-main table thead th,
+    table.dataTable thead th {
+        white-space: nowrap !important;
+        font-size: 12px !important;
+        line-height: 1.4;
+        padding: 8px 10px !important;
+    }
+
+    .dt-tools,
+    .dt-nav,
+    .dataTables_wrapper .top-bar,
+    .dataTables_wrapper .bottom-bar {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 8px 0 12px;
+    }
+
+    .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_info,
+    .dataTables_wrapper .dataTables_paginate {
+        float: none !important;
+        text-align: start !important;
+        margin: 0;
+        width: auto;
+    }
+
+    .dataTables_wrapper .dataTables_filter {
+        flex: 1 1 160px;
+    }
+
+    .dataTables_wrapper .dataTables_filter label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        flex: 1;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 36px;
+        font-size: 16px !important;
+        margin: 0 !important;
+        border-radius: 10px;
+        border: 1px solid #d9d0bc;
+        padding: 4px 10px;
+    }
+
+    .dataTables_wrapper .dt-buttons {
+        display: flex;
+        gap: 6px;
+        flex: 0 0 auto;
+    }
+
+    .dt-button,
+    .dt-btn-compact,
+    a.dt-button,
+    button.dt-button {
+        min-height: 34px !important;
+        height: 34px !important;
+        padding: 0 10px !important;
+        font-size: 12px !important;
+        line-height: 32px !important;
+        border-radius: 8px !important;
+        margin: 0 !important;
+        background: #12161b !important;
+        color: #f0d39a !important;
+        border: 0 !important;
+        white-space: nowrap;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 4px 8px !important;
+        font-size: 12px !important;
+        min-height: 0;
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        font-size: 12px;
+        width: 100%;
+    }
+
+    .page-body .btn:not(.dt-button):not(.btn-sm) {
+        min-height: 40px;
+    }
+
+    .page-body .btn-sm,
+    .filter-bar .btn {
+        min-height: 36px;
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .stats-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .choice-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

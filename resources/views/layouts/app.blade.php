@@ -3,12 +3,13 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta http-equiv="Content-Language" content="{{ app()->getLocale() }}">
 
     <title>@yield('title', config('app.name', 'Laravel'))</title>
     @include('layouts.meta-share')
+    @include('partials.pwa-head')
     <link rel="icon" href="{{ asset('img/asas-logo.jpg') }}" type="image/jpeg">
 
 
@@ -33,11 +34,14 @@
     <!--@vite(['resources/css/' . (app()->getLocale() === 'ar' ? 'rtl' : 'ltr') . '.css'])-->
 
     <link rel="stylesheet" href="{{ asset('/assets/css/rtl.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/app-theme.css') }}?v=modals">
+    <link rel="stylesheet" href="{{ asset('assets/css/app-theme.css') }}?v=brand1">
+    <link rel="stylesheet" href="{{ asset('assets/css/app-mobile.css') }}?v=4">
     @include('layouts.prefs')
 </head>
 
 <body class="d-flex flex-column min-vh-100 app-shell">
+    @include('partials.pwa-splash')
+    @include('partials.pwa-gate')
     <div class="flex-grow-1">
         @include('layouts.navigation')
 
@@ -168,7 +172,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
         <!-- App Scripts -->
-    <script  src="{{ asset('assets/js/app.js') }}"></script>
+    <script  src="{{ asset('assets/js/app.js') }}?v=dt1"></script>
     <script>
     const companyName = "{{ config('app.company_name') }}";
     const logoUrl = "{{ asset('img/asas-logo.jpg') }}";

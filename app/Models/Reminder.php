@@ -16,6 +16,7 @@ class Reminder extends Model
         'description',
         'remind_at',
         'is_completed',
+        'push_sent_at',
         'is_recurring',
         'recurrence_type',
         'recurrence_interval',
@@ -24,6 +25,7 @@ class Reminder extends Model
     protected $casts = [
         'remind_at' => 'datetime',
         'is_completed' => 'boolean',
+        'push_sent_at' => 'datetime',
         'is_recurring' => 'boolean',
     ];
 

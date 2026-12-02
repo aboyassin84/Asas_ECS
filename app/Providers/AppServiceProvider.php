@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Models\BookStock;
+use App\Models\Notification;
+use App\Observers\NotificationObserver;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
@@ -26,6 +28,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrapFive();
+        Notification::observe(NotificationObserver::class);
 
         View::composer(['layouts.app', 'layouts.navigation'], function ($view) {
             $payload = [

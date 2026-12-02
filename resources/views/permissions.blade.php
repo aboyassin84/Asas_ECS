@@ -32,6 +32,7 @@
         <!-- عرض الصلاحيات الموجودة -->
         <div class="mb-5">
             <h5 class="text-primary border-bottom pb-2">{{ __('الصلاحيات الموجودة') }}</h5>
+            <div class="table-responsive">
             <table class="table table-bordered table-hover">
                 <thead class="table-dark text-center">
                     <tr>
@@ -52,11 +53,13 @@
                     @endforelse
                 </tbody>
             </table>
+            </div>
         </div>
 
         <!-- إدارة صلاحيات المستخدمين -->
         <div class="mb-5">
             <h5 class="text-primary border-bottom pb-2">{{ __('إدارة صلاحيات المستخدمين') }}</h5>
+            <div class="table-responsive">
             <table class="table table-bordered table-hover">
                 <thead class="table-dark text-center">
                     <tr>
@@ -101,6 +104,7 @@
                     @endforeach
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
     </div>

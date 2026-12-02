@@ -92,8 +92,9 @@ body.sidebar-mobile-open .app-footer {
 
 @media (max-width: 991.98px) {
     .app-main {
-        padding: 14px 10px 110px;
+        padding: 14px 10px calc(110px + env(safe-area-inset-bottom, 0px));
         margin-right: 0;
+        padding-top: calc(14px + env(safe-area-inset-top, 0px));
     }
 
     .app-footer {
@@ -102,43 +103,55 @@ body.sidebar-mobile-open .app-footer {
 
     body.sidebar-mobile-open .app-main,
     body.sidebar-mobile-open .app-footer {
-        margin-right: var(--sidebar-w);
+        margin-right: 0;
     }
 
     .sidebar {
-        width: var(--sidebar-w) !important;
+        width: min(var(--sidebar-w), 86vw) !important;
         transform: translateX(110%);
         transition: transform 0.3s ease, width 0.3s ease !important;
+        z-index: 11100;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     .sidebar.collapsed {
-        width: var(--sidebar-w) !important;
+        width: min(var(--sidebar-w), 86vw) !important;
         transform: translateX(110%);
     }
 
     .sidebar.mobile-open {
         transform: translateX(0) !important;
-        width: var(--sidebar-w) !important;
+        width: min(var(--sidebar-w), 86vw) !important;
     }
 
     .sidebar.mobile-open .sidebar-text,
-    .sidebar.mobile-open .dropdown-toggle::after,
-    .sidebar.mobile-open .sidebar-brand span {
+    .sidebar.mobile-open .dropdown-toggle::after {
         display: inline !important;
     }
 
+    .sidebar.mobile-open .brand-copy {
+        display: flex !important;
+    }
+
     .sidebar-toggle {
-        right: 14px !important;
-        top: 12px !important;
+        right: max(14px, env(safe-area-inset-right, 0px)) !important;
+        top: max(12px, env(safe-area-inset-top, 0px)) !important;
+        width: 44px !important;
+        height: 44px !important;
+        z-index: 11120;
     }
 
-    .sidebar-overlay,
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(12, 16, 22, 0.48);
+        z-index: 11050;
+    }
+
     .sidebar-overlay.show {
-        display: none !important;
-    }
-
-    .sidebar {
-        z-index: 999;
+        display: block !important;
     }
 
     .print-preview {
@@ -148,8 +161,8 @@ body.sidebar-mobile-open .app-footer {
     }
 
     .btn-dashboard-creative {
-        left: 16px !important;
-        bottom: 18px !important;
+        left: max(16px, env(safe-area-inset-left, 0px)) !important;
+        bottom: max(18px, env(safe-area-inset-bottom, 0px)) !important;
         width: 48px !important;
         height: 48px !important;
     }

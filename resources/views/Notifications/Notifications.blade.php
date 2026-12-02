@@ -31,7 +31,7 @@
         <i class="fas fa-copy"></i>
     </div>
     <div class="notification-content">
-        <div class="notification-title">نسخ موجهة(C C)</div>
+        <div class="notification-title">نسخ موجّهة (CC)</div>
         <div class="notification-count">
             <span id="cc-count" class="count-badge">0</span> وثيقة
         </div>
@@ -87,37 +87,36 @@
         position: fixed;
         top: 30px;
         left: 30px;
-        z-index: 9999;
+        z-index: 1025;
         width: 350px;
         background: #fff;
-        border: none;
-        border-radius: 12px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.2), 0 0 15px rgba(0,77,153,0.2);
+        border: 1px solid rgba(212, 168, 86, .35);
+        border-radius: 16px;
+        box-shadow: 0 16px 40px rgba(18, 22, 27, 0.22);
         overflow: hidden;
         opacity: 0;
         transform: translateX(-120%) scale(0.9);
-        transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-        font-family: 'Tajawal', sans-serif;
+        transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        font-family: Cairo, Tajawal, sans-serif;
     }
     #documentToast.show {
         opacity: 1;
         transform: translateX(0) scale(1);
-        box-shadow: 0 12px 35px rgba(0,0,0,0.25), 0 0 20px rgba(0,77,153,0.3);
     }
 
     /* ===== رأس التوست ===== */
     .toast-header {
-        background: linear-gradient(90deg, #0066cc, #004d99);
-        color: white;
-        border-radius: 12px 12px 0 0;
+        background: linear-gradient(135deg, #12161b, #1b2129);
+        color: #f0d39a;
+        border-radius: 0;
         display: flex;
         align-items: center;
         padding: 12px 15px;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
+        border-bottom: 2px solid #d4a856;
         transition: background 0.3s;
     }
     .toast-header:hover {
-        background: linear-gradient(90deg, #0052a3, #003d80);
+        background: linear-gradient(135deg, #1b2129, #12161b);
     }
 
     /* أيقونة الإشعار مع تأثير النبض */
@@ -174,7 +173,10 @@
         transform: translateY(0);
     }
     #documents-notification {
-        border-left-color: #0066cc;
+        border-left-color: #d4a856;
+    }
+    #chat-notification {
+        border-left-color: #5aa36c;
     }
     #replies-notification {
         border-left-color: #28a745;
@@ -196,8 +198,12 @@
         transform: scale(1.1);
     }
     #documents-notification .notification-icon-wrapper {
-        background: rgba(0, 102, 204, 0.1);
-        color: #0066cc;
+        background: rgba(212, 168, 86, 0.16);
+        color: #b88a33;
+    }
+    #chat-notification .notification-icon-wrapper {
+        background: rgba(90, 163, 108, 0.14);
+        color: #3d7a4c;
     }
     #replies-notification .notification-icon-wrapper {
         background: rgba(40, 167, 69, 0.1);
@@ -287,7 +293,7 @@
         display: inline-block;
         min-width: 24px;
         padding: 2px 6px;
-        background: #dc3545;
+        background: #12161b;
         color: white;
         border-radius: 12px;
         font-weight: bold;
@@ -358,6 +364,19 @@
 #cc-notification .notification-icon-wrapper {
     background: rgba(255, 152, 0, 0.1);
     color: #ff9800;
+}
+
+@media (max-width: 991.98px) {
+    #documentToast,
+    #documentToast.show {
+        width: auto !important;
+        max-width: none;
+        left: 12px !important;
+        right: 62px !important;
+        top: max(12px, env(safe-area-inset-top, 0px)) !important;
+        transform: none !important;
+        z-index: 1025;
+    }
 }
 
 </style>

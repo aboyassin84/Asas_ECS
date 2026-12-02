@@ -35,8 +35,10 @@ $(document).ready(function () {
         // تجاهل جدول الحضور
         if ($(this).attr('id') === 'attendanceTable') return;
 
+        var isMobile = window.innerWidth < 992;
         $(this).DataTable({
-            "pageLength": 25,
+            "autoWidth": false,
+            "pageLength": isMobile ? 10 : 25,
             "lengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "الكل"]],
             "language": {
                 "lengthMenu": "عرض _MENU_ بالصفحة",
@@ -52,18 +54,22 @@ $(document).ready(function () {
                 },
                 "search": "بحث:"
             },
-            "dom": '<"top-bar d-flex justify-content-between align-items-center mb-3"lfB>rt<"bottom-bar d-flex justify-content-between align-items-center mt-3"ip>',
+            "dom": isMobile
+                ? '<"dt-tools"Bf>rt<"dt-nav"ip>'
+                : '<"top-bar d-flex justify-content-between align-items-center mb-3"lfB>rt<"bottom-bar d-flex justify-content-between align-items-center mt-3"ip>',
             "buttons": [
                 {
                     extend: 'excelHtml5',
-                    text: 'تصدير Excel',
+                    text: isMobile ? 'Excel' : 'تصدير Excel',
+                    className: 'dt-btn-compact',
                     exportOptions: {
                         columns: ':visible'
                     }
                 },
                 {
                     extend: 'print',
-                    text: 'طباعة',
+                    text: isMobile ? 'طباعة' : 'طباعة',
+                    className: 'dt-btn-compact',
                     exportOptions: {
                         columns: ':visible'
                     },

@@ -2,9 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>تسجيل الدخول — منظومة المراسلات الإلكترونية</title>
     @include('layouts.meta-share')
+    @include('partials.pwa-head')
     <link rel="icon" href="{{ asset('img/asas-logo.jpg') }}" type="image/jpeg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -146,10 +147,11 @@
             position: relative;
             z-index: 10;
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: max(20px, env(safe-area-inset-top, 0px)) 20px max(20px, env(safe-area-inset-bottom, 0px));
         }
 
         .login-card {
@@ -281,6 +283,8 @@
     </style>
 </head>
 <body>
+    @include('partials.pwa-splash')
+    @include('partials.pwa-gate')
     <div class="login-fx" id="loginFx" aria-hidden="true">
         <div class="envelope envelope-right"><i class="fas fa-envelope"></i></div>
         <div class="envelope envelope-right"><i class="fas fa-envelope"></i></div>

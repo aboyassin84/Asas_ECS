@@ -7,6 +7,7 @@ use App\Models\ChatRoom;
 use App\Models\ChatRoomMember;
 use App\Models\Notification;
 use App\Models\User;
+use App\Services\WebPushService;
 use App\Support\SecureUpload;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -226,6 +227,22 @@ class ChatRoomController extends Controller
         ]);
 
         $message->load('user.profile');
+
+        $preview = $body !== '' ? mb_substr($body, 0, 120) : '';
+        $senderName = $this->displayName(Auth::user());
+        $push = app(WebPushService::class);
+        $room->members()->with('user')->get()->each(function (ChatRoomMember $member) use ($push, $room, $senderName, $preview) {
+            if ((int) $member->user_id === (int) Auth::id()) {
+                return;
+            }
+            if ($member->last_seen_at && $member->last_seen_at->gt(now()->subSeconds(20))) {
+                return;
+            }
+            try {
+                $push->sendChatMessage((int) $member->user_id, $room, $senderName, $preview);
+            } catch (\Throwable) {
+            }
+        });
 
         return response()->json($this->serializeMessage($message, $room));
     }

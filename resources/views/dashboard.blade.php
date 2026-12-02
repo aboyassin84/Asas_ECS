@@ -1583,22 +1583,87 @@
 
         @media (max-width: 768px) {
             .dashboard-container {
-                padding: 15px;
+                padding: 8px 2px 90px;
             }
-            
+
+            .dashboard-header {
+                padding: 16px 14px;
+                margin-bottom: 14px;
+                border-radius: 16px;
+                background: linear-gradient(135deg, #12161b 0%, #1b2129 70%);
+                border-bottom: 3px solid #d4a856;
+            }
+
             .header-content {
                 flex-direction: column;
-                gap: 20px;
+                gap: 12px;
                 text-align: center;
+                align-items: center;
             }
-            
+
+            .company-brand {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .company-logo {
+                height: 52px;
+                max-width: 140px;
+            }
+
+            .company-name-ar {
+                font-size: 1.15rem;
+            }
+
+            .company-name-en {
+                font-size: 0.85rem;
+            }
+
+            .welcome-card {
+                width: 100%;
+                justify-content: center;
+                padding: 10px 14px;
+            }
+
+            .user-name {
+                font-size: 1rem;
+            }
+
             .stats-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                margin-bottom: 16px;
             }
-            
+
+            .stat-card {
+                padding: 12px 10px;
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+                border-radius: 14px;
+            }
+
             .chart-legend {
                 flex-wrap: wrap;
                 justify-content: center;
+            }
+
+            .analytics-section,
+            .documents-grid {
+                grid-template-columns: 1fr !important;
+                gap: 12px;
+            }
+
+            .floating-action-container {
+                bottom: 18px;
+                left: 14px;
+            }
+
+            .fab-main-btn {
+                width: 52px;
+                height: 52px;
+                font-size: 1.1rem;
+                background: linear-gradient(135deg, #d4a856, #b88a33);
             }
         }
     </style>

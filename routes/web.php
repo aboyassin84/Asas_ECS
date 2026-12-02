@@ -15,6 +15,8 @@ use App\Http\Controllers\BookTypeController;
 use App\Http\Controllers\BookTransactionController;
 use App\Http\Controllers\BookReturnController;
 use App\Http\Controllers\ChatRoomController;
+use App\Http\Controllers\PwaController;
+use App\Http\Controllers\PushController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -28,6 +30,9 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+
+Route::get('manifest.webmanifest', [PwaController::class, 'manifest'])->name('pwa.manifest');
+Route::get('sw.js', [PwaController::class, 'serviceWorker'])->name('pwa.sw');
 
 Route::middleware(['auth'])->group(function () {
 
@@ -106,9 +111,20 @@ Route::get('/download/{attachment}', [DocumentController::class, 'download'])->n
         ->latest()
         ->get();
 
+    $validInvites = collect();
+    foreach ($chatInvites as $invite) {
+        $slug = $invite->data['slug'] ?? null;
+        if (! $slug || ! \App\Models\ChatRoom::where('slug', $slug)->exists()) {
+            $invite->update(['read_at' => now()]);
+            continue;
+        }
+        $validInvites->push($invite);
+    }
+    $validChat = $validInvites->first();
+
     $chatPreview = '';
-    if ($chatInvites->isNotEmpty()) {
-        $first = $chatInvites->first()->data['title'] ?? 'غرفة شات';
+    if ($validChat) {
+        $first = $validChat->data['title'] ?? 'غرفة شات';
         $chatPreview = 'دعوة لغرفة: '.$first;
     }
 
@@ -116,9 +132,9 @@ Route::get('/download/{attachment}', [DocumentController::class, 'download'])->n
         'documents' => $unreadDocuments,
         'cc_documents' => $unreadCCDocuments,
         'replies' => $unreadReplies,
-        'chats' => $chatInvites->count(),
-        'chat_url' => $chatInvites->isNotEmpty()
-            ? url('/chat-rooms/'.($chatInvites->first()->data['slug'] ?? ''))
+        'chats' => $validInvites->count(),
+        'chat_url' => $validChat
+            ? url('/chat-rooms/'.$validChat->data['slug'])
             : url('/chat-rooms'),
         'doc_preview' => $unreadDocuments > 0 ? "{$unreadDocuments} وثيقة جديدة" : "",
         'cc_preview' => $unreadCCDocuments > 0 ? "{$unreadCCDocuments} نسخة موجهة" : "",
@@ -179,6 +195,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
     });
     
     
+    Route::post('/push/subscribe', [PushController::class, 'subscribe'])->name('push.subscribe');
+    Route::post('/push/unsubscribe', [PushController::class, 'unsubscribe'])->name('push.unsubscribe');
+    Route::post('/push/notifications/{id}/delivered', [PushController::class, 'delivered'])->name('push.delivered');
+    Route::post('/push/notifications/{id}/opened', [PushController::class, 'opened'])->name('push.opened');
+
     Route::get('/chat-rooms', [ChatRoomController::class, 'index'])->name('chat.rooms.index');
     Route::get('/chat-rooms/archive', [ChatRoomController::class, 'archive'])->name('chat.rooms.archive');
     Route::get('/chat-rooms/create', [ChatRoomController::class, 'create'])->name('chat.rooms.create');

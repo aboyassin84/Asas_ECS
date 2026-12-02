@@ -2,16 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $room->title }}</title>
+    @include('partials.pwa-head')
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     @include('layouts.prefs')
     <style>
         :root { --gold:#d4a856; --gold-l:#f0d39a; --ink:#07080b; }
         * { box-sizing: border-box; }
-        html, body { height: 100%; margin: 0; }
+        html, body { height: 100%; height: 100dvh; margin: 0; }
         body {
             font-family: Cairo, sans-serif;
             color: #eef0f3;
@@ -34,7 +35,7 @@
         .chamber { position: relative; z-index: 1; height: 100%; display: grid; grid-template-rows: auto 1fr auto; }
         .topbar {
             display: flex; align-items: center; justify-content: space-between; gap: 12px;
-            padding: 12px 16px; backdrop-filter: blur(10px);
+            padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px; backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(212,168,86,.2);
         }
         .brand { display: flex; align-items: center; gap: 12px; }
@@ -88,7 +89,8 @@
         .flare .when { float: left; color: #6f7a88; font-size: 11px; }
         @keyframes rise { from { opacity: 0; transform: translateY(10px) scale(.98); } }
         .composer {
-            display: grid; grid-template-columns: auto 1fr auto; gap: 8px; padding: 12px 16px 18px;
+            display: grid; grid-template-columns: auto 1fr auto; gap: 8px;
+            padding: 12px 16px calc(18px + env(safe-area-inset-bottom, 0px));
             background: rgba(7,8,11,.8); border-top: 1px solid rgba(212,168,86,.2);
             align-items: end;
         }
@@ -115,10 +117,16 @@
             .constellation { display: flex; gap: 8px; overflow-x: auto; padding: 8px 12px; }
             .planet { margin: 0; flex: none; }
             .well { margin: 0 10px 8px; }
+            .titles h1 { font-size: 16px; }
+            .actions { justify-content: flex-end; }
+            .ghost, .gold { padding: 8px 10px; font-size: 13px; min-height: 40px; }
+            .composer textarea { font-size: 16px; }
         }
     </style>
 </head>
 <body>
+    @include('partials.pwa-splash')
+    @include('partials.pwa-gate')
 <div class="stars"></div>
 <div class="chamber">
     <header class="topbar">

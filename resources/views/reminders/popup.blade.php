@@ -1,5 +1,5 @@
 @auth
-<div id="reminderNotification" class="position-fixed" style="top: 20px; left: 20px; z-index: 9999; display: none;">
+<div id="reminderNotification" class="position-fixed" style="top: 20px; left: 20px; z-index: 1028; display: none;">
     <div class="card shadow-lg border-0" style="width: 360px; border-radius: 15px;">
         <div class="card-header bg-warning text-dark border-0 d-flex justify-content-between align-items-center" style="border-radius: 15px 15px 0 0;">
             <div class="d-flex align-items-center">
@@ -28,6 +28,19 @@
     @keyframes reminderSlideIn {
         from { transform: translateX(-100%); opacity: 0; }
         to { transform: translateX(0); opacity: 1; }
+    }
+    @media (max-width: 991.98px) {
+        #reminderNotification {
+            top: auto !important;
+            bottom: max(72px, env(safe-area-inset-bottom, 0px)) !important;
+            left: 50% !important;
+            right: auto !important;
+            transform: translateX(-50%);
+            width: calc(100vw - 24px);
+            max-width: 360px;
+            z-index: 1055 !important;
+        }
+        #reminderNotification .card { width: 100% !important; }
     }
 </style>
 <script>

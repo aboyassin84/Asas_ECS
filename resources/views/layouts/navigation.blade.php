@@ -2,8 +2,14 @@
 <nav class="sidebar collapsed" id="sidebar">
     <!-- اللوجو -->
     <a class="sidebar-brand" href="{{ route('dashboard') }}">
-        <img src="{{ asset('img/asas-logo.jpg') }}" alt="{{ config('app.company_name') }}">
-        <span class="ms-2 fw-bold sidebar-text">{{ config('app.company_name') }}</span>
+        <span class="brand-mark">
+            <img src="{{ asset('img/asas-logo.jpg') }}" alt="{{ config('app.company_name') }}">
+        </span>
+        <span class="brand-copy">
+            <span class="brand-kicker">ECS · منظومة المراسلات</span>
+            <span class="brand-name">أساس</span>
+            <span class="brand-sub">للتطوير العقاري</span>
+        </span>
     </a>
 
     <!-- قوائم التنقل -->
@@ -362,11 +368,12 @@
         top: 0;
         right: 0;
         height: 100vh;
+        height: 100dvh;
         width: var(--sidebar-w);
         background: linear-gradient(180deg, var(--asas-navy-2), var(--asas-navy));
         color: #fff;
         transition: width 0.3s ease;
-        z-index: 999;
+        z-index: 11100;
         overflow-y: auto;
         box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
         font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
@@ -378,7 +385,7 @@
 
     .sidebar.collapsed .sidebar-text,
     .sidebar.collapsed .dropdown-toggle::after,
-    .sidebar.collapsed .sidebar-brand span {
+    .sidebar.collapsed .brand-copy {
         display: none;
     }
 
@@ -388,17 +395,75 @@
         padding: 12px;
     }
 
-    /* تنسيق اللوجو */
     .sidebar-brand {
         display: flex;
         align-items: center;
-        padding: 15px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        gap: 12px;
+        padding: 16px 14px 14px;
+        text-decoration: none;
+        color: inherit;
+        border-bottom: 1px solid rgba(212, 168, 86, 0.22);
+        background:
+            radial-gradient(circle at 100% 0, rgba(212,168,86,.18), transparent 42%),
+            linear-gradient(180deg, rgba(255,255,255,.04), transparent);
     }
 
-    .sidebar-brand img {
-        height: 40px;
-        width: auto;
+    .brand-mark {
+        flex: 0 0 auto;
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: #0e1218;
+        border: 1px solid rgba(212, 168, 86, 0.45);
+        box-shadow: 0 8px 18px rgba(0,0,0,.28), inset 0 0 0 1px rgba(240,211,154,.12);
+    }
+
+    .brand-mark img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .brand-copy {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        line-height: 1.15;
+    }
+
+    .brand-kicker {
+        font-size: 10px;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: #c9b27a;
+        font-weight: 700;
+        margin-bottom: 3px;
+    }
+
+    .brand-name {
+        font-size: 1.35rem;
+        font-weight: 900;
+        color: #f7e7c1;
+        letter-spacing: .04em;
+        background: linear-gradient(180deg, #fff4d6, #d4a856);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+        margin-top: 2px;
+        font-size: 12px;
+        color: rgba(238, 240, 243, .72);
+        font-weight: 600;
+    }
+
+    .sidebar-brand:hover .brand-name {
+        filter: brightness(1.08);
     }
 
     /* تنسيق القوائم */
@@ -475,12 +540,16 @@
         font-weight: bold;
     }
 
+    .sidebar-overlay {
+        z-index: 11050;
+    }
+
     /* زر التبديل */
     .sidebar-toggle {
         position: fixed;
         top: 15px;
         right: calc(var(--sidebar-w) + 12px);
-        z-index: 1010;
+        z-index: 11120;
         background: #1e3c72;
         color: #fff;
         border: none;
@@ -519,8 +588,24 @@
             display: inline !important;
         }
 
-        .sidebar.mobile-open .dropdown-toggle {
-            pointer-events: auto;
+        .sidebar.mobile-open .brand-copy {
+            display: flex !important;
+        }
+
+        .sidebar.mobile-open .dropdown-toggle,
+        .sidebar.mobile-open .nav-link,
+        .sidebar.mobile-open .dropdown-item {
+            pointer-events: auto !important;
+        }
+
+        .sidebar.mobile-open .nav-link {
+            justify-content: flex-start;
+            padding: 10px 15px;
+        }
+
+        .sidebar-nav .nav-link:hover,
+        .sidebar-nav .nav-link.active {
+            transform: none;
         }
 
         .sidebar-toggle,
@@ -540,10 +625,15 @@
         transition: transform 0.3s ease;
     }
 
-    /* إضافة قاعدة لإخفاء الصورة عند طي السايدبار */
-    .sidebar.collapsed .sidebar-brand img {
-        height: 20px;
-        width: auto;
+    .sidebar.collapsed .sidebar-brand {
+        justify-content: center;
+        padding: 14px 8px;
+    }
+
+    .sidebar.collapsed .brand-mark {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
     }
 </style>
 
@@ -556,9 +646,10 @@
 
         function syncLayout() {
             const expanded = !sidebar.classList.contains('collapsed');
+            const mobileOpen = isMobile() && sidebar.classList.contains('mobile-open');
             document.body.classList.toggle('sidebar-expanded', expanded && !isMobile());
-            document.body.classList.toggle('sidebar-mobile-open', isMobile() && sidebar.classList.contains('mobile-open'));
-            if (overlay) overlay.classList.remove('show');
+            document.body.classList.toggle('sidebar-mobile-open', mobileOpen);
+            if (overlay) overlay.classList.toggle('show', mobileOpen);
         }
 
         const savedCollapsed = localStorage.getItem('sidebarCollapsed');
@@ -588,6 +679,9 @@
         });
 
         if (overlay) overlay.addEventListener('click', closeMobileNav);
+        sidebar.addEventListener('click', function (e) {
+            e.stopPropagation();
+        });
         window.addEventListener('resize', syncLayout);
 
         // إدارة القوائم المنسدلة الرئيسية (بما في ذلك المراسلات)
@@ -628,9 +722,6 @@
                 return;
             }
             if (isMobile()) {
-                if (sidebar.classList.contains('mobile-open')) {
-                    closeMobileNav();
-                }
                 return;
             }
             if (!sidebar.classList.contains('collapsed')) {

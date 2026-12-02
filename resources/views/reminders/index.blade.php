@@ -529,8 +529,8 @@
     /* تحسين الاستجابة للشاشات الصغيرة */
     @media (max-width: 768px) {
         .filter-form {
-            grid-template-columns: 1fr;
-            gap: 1rem;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
         }
         .task-cell {
             min-width: 180px;
