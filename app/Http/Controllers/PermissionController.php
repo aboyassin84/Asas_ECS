@@ -4,86 +4,108 @@ namespace App\Http\Controllers;
 
 use App\Models\Permission;
 use App\Models\User;
+use App\Support\Permissions\PermissionRegistry;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 
 class PermissionController extends Controller
 {
-    // عرض صفحة إضافة الصلاحيات وربطها
+    public function __construct(private PermissionRegistry $registry)
+    {
+    }
+
     public function index()
     {
-        $permissions = Permission::all();
-        $users = User::all();
-        return view('permissions', compact('permissions', 'users'));
+        $actor = auth()->user();
+        $isAdmin = PermissionRegistry::isSuperAdmin($actor);
+
+        $ids = Permission::pluck('id', 'name');
+        $grantable = $this->grantableIds($actor);
+
+        $groups = [];
+        foreach ($this->registry->modules() as $module => $definition) {
+            $cells = [];
+            foreach ($this->registry->actionsFor($module) as $action) {
+                $id = $ids[PermissionRegistry::abilityName($module, $action)] ?? null;
+                if ($id !== null) {
+                    $cells[$action] = ['id' => $id, 'locked' => ! $isAdmin && ! in_array($id, $grantable, true)];
+                }
+            }
+
+            if ($cells) {
+                $groups[$definition['group']][] = ['key' => $module, 'label' => $definition['label'], 'cells' => $cells];
+            }
+        }
+
+        $users = User::where('status', 'active')
+            ->when(! $isAdmin, fn ($q) => $q->where('role', '!=', 'admin'))
+            ->orderBy('name')
+            ->get(['id', 'name', 'email', 'role', 'status']);
+
+        return view('permissions', [
+            'groups' => $groups,
+            'groupIcons' => $this->registry->groups(),
+            'actions' => $this->registry->actionLabels(),
+            'specials' => [],
+            'users' => $users,
+            'isAdmin' => $isAdmin,
+        ]);
     }
 
-    // إضافة صلاحية جديدة
-    public function store(Request $request)
+    public function getUserPermissions(User $user)
     {
-        // تخصيص رسائل التحقق
-        $messages = [
-                'name.required' => 'الاسم مطلوب.',
-                'name.unique' => 'هذا الاسم مستخدم بالفعل.',
-            ];
+        if (PermissionRegistry::isSuperAdmin($user) && ! PermissionRegistry::isSuperAdmin(auth()->user())) {
+            return response()->json(['success' => false, 'message' => 'لا يمكنك عرض صلاحيات المدير.'], 403);
+        }
 
-        $request->validate([
-            'name' => 'required|unique:permissions,name',
-        ], $messages);
-
-        // إنشاء الصلاحية
-        Permission::create(['name' => $request->name]);
-        Cache::forget('app_permission_gates');
-
-        // إضافة رسالة النجاح إلى الجلسة
-        return redirect()->route('permissions.index')
-        ->with('success', 'تمت إضافة الصلاحية بنجاح.');
+        return response()->json([
+            'success' => true,
+            'is_admin' => PermissionRegistry::isSuperAdmin($user),
+            'permissions' => $user->permissions()->pluck('permissions.id')->map(fn ($id) => (int) $id)->all(),
+        ]);
     }
 
-
-    // ربط المستخدمين بالصلاحيات
-    public function assign(Request $request)
-    {
-        $messages = [
-            'user_id.required' => 'معرّف المستخدم مطلوب.',
-            'user_id.exists' => 'المستخدم غير موجود.',
-            'permissions.required' => 'يجب اختيار صلاحيات.',
-            'permissions.array' => 'صيغة الصلاحيات غير صحيحة.',
-        ];
-
-        $request->validate([
-            'user_id' => 'required|exists:users,id',
-            'permissions' => 'required|array',
-        ], $messages);
-
-        $user = User::findOrFail($request->user_id);
-        $user->permissions()->sync($request->permissions);
-        Cache::forget('app_permission_gates');
-
-        // إضافة رسالة النجاح إلى الجلسة
-        return redirect()->route('permissions.index')
-        ->with('success', 'تمت إضافة الصلاحيات للمستخدم بنجاح.');
-    }
-
-
-    // تحديث صلاحيات المستخدم
     public function updateUserPermissions(Request $request, User $user)
     {
-        $messages = [
-            'permissions.array' => 'صيغة الصلاحيات غير صحيحة.',
-            'permissions.*.exists' => 'إحدى الصلاحيات غير موجودة.',
-        ];
+        $actor = auth()->user();
+
+        if (PermissionRegistry::isSuperAdmin($user) && ! PermissionRegistry::isSuperAdmin($actor)) {
+            return response()->json(['success' => false, 'message' => 'لا يمكنك تعديل صلاحيات المدير.'], 403);
+        }
 
         $request->validate([
             'permissions' => 'nullable|array',
-            'permissions.*' => 'exists:permissions,id',
-        ], $messages);
+            'permissions.*' => 'integer|exists:permissions,id',
+        ]);
 
-        $user->permissions()->sync($request->permissions);
-        Cache::forget('app_permission_gates');
+        $submitted = array_values(array_unique(array_map('intval', $request->input('permissions', []))));
 
-        // إضافة رسالة النجاح إلى الجلسة
-        return redirect()->route('permissions.index')
-            ->with('success', 'تم تحديث صلاحيات المستخدم بنجاح.');
+        if (PermissionRegistry::isSuperAdmin($actor)) {
+            $final = $submitted;
+        } else {
+            $grantable = $this->grantableIds($actor);
+            $kept = $user->permissions()->pluck('permissions.id')->map(fn ($id) => (int) $id)
+                ->reject(fn ($id) => in_array($id, $grantable, true))
+                ->all();
+            $final = array_values(array_unique(array_merge(array_intersect($submitted, $grantable), $kept)));
+        }
+
+        $user->permissions()->sync($final);
+        $user->forgetPermissionCache();
+
+        if ($user->id === $actor->id) {
+            $actor->forgetPermissionCache();
+        }
+
+        return response()->json(['success' => true, 'message' => 'تم تحديث صلاحيات المستخدم بنجاح.']);
     }
 
+    /** @return int[] */
+    private function grantableIds(User $actor): array
+    {
+        if (PermissionRegistry::isSuperAdmin($actor)) {
+            return Permission::pluck('id')->map(fn ($id) => (int) $id)->all();
+        }
+
+        return $actor->permissions->pluck('id')->map(fn ($id) => (int) $id)->all();
+    }
 }

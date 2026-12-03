@@ -18,7 +18,7 @@
                     </a>
                 </div>
 
-                @if(auth()->user()->canAccess('الموارد'))
+                @can('hr.create')
                 <h5 class="mb-3 fw-bold">الموارد البشرية</h5>
                 <div class="choice-grid">
                     <a href="{{ route('hr.hiring') }}" class="choice-card"><i class="fas fa-user-plus"></i> قرار تعيين</a>
@@ -26,7 +26,7 @@
                     <a href="{{ route('hr.permission') }}" class="choice-card"><i class="fas fa-clock"></i> إذن انصراف</a>
                     <a href="{{ route('hr.return_to_work') }}" class="choice-card"><i class="fas fa-user-check"></i> رجوع للعمل</a>
                 </div>
-                @endif
+                @endcan
             </div>
         </div>
     </div>

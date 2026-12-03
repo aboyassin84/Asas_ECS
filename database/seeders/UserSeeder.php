@@ -23,15 +23,8 @@ class UserSeeder extends Seeder
             'updated_at' => now(),
         ]);
 
-        // إنشاء الصلاحيات
-        $permissions = PermissionSeeder::NAMES;
-        foreach ($permissions as $permission) {
-            Permission::firstOrCreate(['name' => $permission]);
-        }
-
-        // منح المستخدم الأول جميع الصلاحيات
-        $allPermissions = Permission::pluck('id');
-        $user->permissions()->sync($allPermissions);
+        $this->call(PermissionSeeder::class);
+        $user->permissions()->sync(Permission::pluck('id'));
 
         // إضافة المستخدمين الآخرين بدون صلاحيات
         $users = [

@@ -42,7 +42,6 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/documents/memo/store', [MemoController::class, 'storeMemo'])->name('documents.memo.store');
 
     // ===================== إنشاء وثائق الموارد البشرية =====================
-    Route::middleware('permission:الموارد')->group(function () {
     // 1. تعيين
     Route::get('/documents/hr/hiring', function () {
         $users = User::with('profile')
@@ -86,6 +85,5 @@ Route::middleware(['auth'])->group(function () {
         return view('documents.create_return_to_work', compact('users'));
     })->name('hr.return_to_work');
     Route::post('/documents/hr/return-to-work', [HrDocumentController::class, 'storeReturnToWork'])->name('hr.return_to_work.store');
-    });
 
 });

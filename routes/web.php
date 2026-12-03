@@ -39,12 +39,10 @@ Route::middleware(['auth'])->group(function () {
     // الصفحة الرئيسية
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::middleware('permission:التقارير')->group(function () {
-        Route::get('/reports/hr-dashboard', [ReportsController::class, 'hrDashboard'])->name('reports.hr_dashboard');
-        Route::get('/reports/employees-performance', [ReportsController::class, 'employeesPerformance'])->name('reports.employees-performance');
-        Route::get('/reports/employees-performance-debug', [ReportsController::class, 'employeesPerformance'])->name('reports.employees-performance-debug');
-        Route::get('/reports/inspect-user/{userId}', [ReportsController::class, 'inspectUser'])->name('reports.inspect-user');
-    });
+    Route::get('/reports/hr-dashboard', [ReportsController::class, 'hrDashboard'])->name('reports.hr_dashboard');
+    Route::get('/reports/employees-performance', [ReportsController::class, 'employeesPerformance'])->name('reports.employees-performance');
+    Route::get('/reports/employees-performance-debug', [ReportsController::class, 'employeesPerformance'])->name('reports.employees-performance-debug');
+    Route::get('/reports/inspect-user/{userId}', [ReportsController::class, 'inspectUser'])->name('reports.inspect-user');
 
 
     // إدارة الملف الشخصي
@@ -52,19 +50,14 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::middleware('permission:منظومة')->group(function () {
-        Route::get('/permissions', [PermissionController::class, 'index'])->name('permissions.index');
-        Route::post('/permissions', [PermissionController::class, 'store'])->name('permissions.store');
-        Route::post('/permissions/assign', [PermissionController::class, 'assign'])->name('permissions.assign');
-        Route::put('/permissions/update-user/{user}', [PermissionController::class, 'updateUserPermissions'])->name('permissions.update-user');
-    });
+    Route::get('/permissions', [PermissionController::class, 'index'])->name('permissions.index');
+    Route::get('/permissions/user/{user}', [PermissionController::class, 'getUserPermissions'])->name('permissions.user');
+    Route::put('/permissions/user/{user}/update', [PermissionController::class, 'updateUserPermissions'])->name('permissions.update-user');
 
-    Route::middleware('permission:المدير')->group(function () {
-        Route::get('/users', [UserController::class, 'index'])->name('users.index');
-        Route::post('/users/{id}/status', [UserController::class, 'updateStatus'])->name('users.updateStatus');
-        Route::get('/profiles', [UserProfileController::class, 'index'])->name('profiles.index');
-        Route::put('/profiles/{user}', [UserProfileController::class, 'update'])->name('profiles.update');
-    });
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::post('/users/{id}/status', [UserController::class, 'updateStatus'])->name('users.updateStatus');
+    Route::get('/profiles', [UserProfileController::class, 'index'])->name('profiles.index');
+    Route::put('/profiles/{user}', [UserProfileController::class, 'update'])->name('profiles.update');
 
     // صفحة اختيار نوع الوثيقة
     Route::get('/documents/create', function () {
@@ -166,7 +159,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
 
 
-    Route::middleware('permission:المخازن')->group(function () {
     Route::resource('book-types', BookTypeController::class)->names([
         'index' => 'book-types.index',
         'store' => 'book-types.store',
@@ -189,7 +181,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/book-returns/return', [BookReturnController::class, 'store'])->name('book-returns.store');
     Route::get('/book-returns/stats', [BookReturnController::class, 'getStats'])->name('book-returns.stats');
     
-    });
     });
 
     Route::post('/push/subscribe', [PushController::class, 'subscribe'])->name('push.subscribe');

@@ -69,7 +69,7 @@
     </a>
 
 
-@if(auth()->user()->canAccess('الموارد'))
+@can('hr.create')
 
 
    <!-- 👥 الموارد البشرية -->
@@ -106,7 +106,7 @@
     <span class="fab-item-text">طلب رجوع للعمل</span>
 </a>
 
-@endif
+@endcan
 </div>
 
 

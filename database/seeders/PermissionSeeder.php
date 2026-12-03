@@ -3,39 +3,17 @@
 namespace Database\Seeders;
 
 use App\Models\Permission;
-use App\Models\User;
+use App\Support\Permissions\PermissionRegistry;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Cache;
 
 class PermissionSeeder extends Seeder
 {
-    /**
-     * صلاحيات المنظومة الحالية (وحدات مثل الموارد / المخازن).
-     * لا يحذف الصلاحيات القديمة — احذفها يدوياً من اللايف بعد التشغيل.
-     */
-    public const NAMES = [
-        'منظومة',
-        'المدير',
-        'الموارد',
-        'المخازن',
-        'التقارير',
-        'إضافة',
-        'تعديل',
-        'حذف',
-    ];
-
-    public function run(): void
+    public function run(PermissionRegistry $registry): void
     {
-        foreach (self::NAMES as $name) {
-            Permission::firstOrCreate(['name' => $name]);
+        foreach ($registry->storedPermissions() as $name => $attributes) {
+            Permission::updateOrCreate(['name' => $name], $attributes);
         }
-
-        $ids = Permission::query()->whereIn('name', self::NAMES)->pluck('id');
-
-        User::query()
-            ->where('role', 'admin')
-            ->get()
-            ->each(fn (User $user) => $user->permissions()->syncWithoutDetaching($ids));
 
         Cache::forget('app_permission_gates');
     }

@@ -2,7 +2,7 @@
 @section('title', 'الملفات الرسمية للموظفين')
 
 @section('content')
-   @if(auth()->user()->canAccess('المدير'))
+   @can('users.view')
     <div class="container">
         <div class="col-lg-12 col-md-10 mx-auto">
             <div class="page-surface">
@@ -147,5 +147,5 @@
             </div>
         </div>
     </div>
-    @endif
+    @endcan
 @endsection

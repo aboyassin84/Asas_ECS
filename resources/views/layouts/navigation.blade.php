@@ -15,14 +15,14 @@
     <!-- قوائم التنقل -->
     <ul class="sidebar-nav">
 
-        @if(Auth::user()->isAdmin())
+        @can('overview.view')
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('admin.documents.overview') }}">
                     <i class="fas fa-tachometer-alt me-2"></i>
                     <span class="sidebar-text">لوحة التحكم</span>
                 </a>
             </li>
-        @endif
+        @endcan
 
         <!-- ➕ إنشاء وثيقة جديدة -->
         <!--<li class="nav-item">-->
@@ -32,7 +32,7 @@
         <!--    </a>-->
         <!--</li>-->
 
-        <!-- 📂 المراسلات (بنفس نمط الأقسام الأخرى) -->
+        @can('correspondence.view')
         <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="correspondenceDropdown" role="button"
                 aria-expanded="false">
@@ -60,14 +60,16 @@
                 </li>
             </ul>
         </li>
+        @endcan
 
-        <!-- 📄 مذكرة داخلية -->
+        @can('memos.create')
         <li class="nav-item">
             <a class="nav-link" href="{{ route('documents.memo.create') }}">
                 <i class="fas fa-file-alt me-2"></i>
                 <span class="sidebar-text">مذكرة داخليــة</span>
             </a>
         </li>
+        @endcan
 
         <li class="nav-item">
             <a class="nav-link" href="{{ route('reminders.index') }}">
@@ -82,14 +84,16 @@
             </a>
         </li>
 
+        @can('chat.view')
         <li class="nav-item">
             <a class="nav-link" href="{{ route('chat.rooms.index') }}">
                 <i class="fas fa-comments me-2"></i>
                 <span class="sidebar-text">غرف المحادثة</span>
             </a>
         </li>
+        @endcan
 
-@if(auth()->user()->canAccess('الموارد'))
+@can('hr.create')
 
    <!-- 👥 الموارد البشرية -->
 
@@ -136,7 +140,7 @@
             </ul>
         </li>
 
-    @endif
+    @endcan
         <!-- 📦 المخازن -->
         <!--<li class="nav-item dropdown">-->
         <!--    <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="inventoryDropdown" role="button"-->
@@ -216,7 +220,7 @@
         <!--</li>-->
         
         
-        @if(auth()->user()->canAccess('المخازن'))
+        @can('books.view')
       {{-- ========== تنبيه المخزون المنخفض ========== --}}
         @if($lowStockCount > 0)
         <li class="nav-item">
@@ -267,8 +271,8 @@
         
             </ul>
         </li>
-         @endif
-           @if(auth()->user()->canAccess('التقارير'))
+         @endcan
+           @can('reports.view')
         <!-- 📚 تقارير عامة -->
         <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="bookSerialsDropdown" role="button"
@@ -293,7 +297,7 @@
         
             </ul>
         </li>
-        @endif
+        @endcan
         <!-- 👥 إدارة المستخدمين -->
         <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="navbarDropdown"
@@ -308,24 +312,24 @@
                             class="fas fa-sliders-h me-2"></i> المظهر والصوت</a></li>
                 <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i
                             class="fas fa-user-edit me-2"></i> الملف الشخصي</a></li>
-            @if(auth()->user()->canAccess('المدير'))
-                <!-- 📂 الملفات الرسمية -->
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('profiles.index') }}">
-                        <i class="fas fa-user-circle me-2"></i>
-                        <span class="sidebar-text">الملفات الرسمية للموظفين</span>
-                    </a>
-                </li>
+            @can('profiles.view')
+                <li><a class="dropdown-item" href="{{ route('profiles.index') }}"><i class="fas fa-user-circle me-2"></i>
+                        الملفات الرسمية للموظفين</a></li>
+            @endcan
+            @can('users.view')
                  <li><a class="dropdown-item" href="{{ route('users.index') }}"><i class="fas fa-users me-2"></i>
                             إدارة المستخدمين</a></li>
-            @endif
-                @if(auth()->user()->canAccess('منظومة'))
+            @endcan
+                @canany(['permissions.view', 'users.create'])
+                    @can('permissions.view')
                     <li><a class="dropdown-item" href="{{ route('permissions.index') }}"><i class="fas fa-key me-2"></i>
                             الصلاحيات</a></li>
+                    @endcan
+                    @can('users.create')
                     <li><a class="dropdown-item" href="{{ route('register') }}"><i class="fas fa-user-plus me-2"></i>
                             إضافة مستخدم</a></li>
-                   
-                @endif
+                    @endcan
+                @endcanany
                 <li>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

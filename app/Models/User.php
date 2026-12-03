@@ -50,21 +50,29 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
-    public function hasPermission($permissionName)
-    {
-        if ($this->relationLoaded('permissions')) {
-            return $this->permissions->contains('name', $permissionName);
-        }
+    /** @var array<string, int>|null */
+    private ?array $permissionNameSet = null;
 
-        return $this->permissions()->where('name', $permissionName)->exists();
+    public function hasPermission($permissionName): bool
+    {
+        return (bool) app(\App\Support\Permissions\PermissionRegistry::class)->check($this, (string) $permissionName);
+    }
+
+    public function hasPermissionName(string $name): bool
+    {
+        $this->permissionNameSet ??= $this->permissions->pluck('name')->flip()->all();
+
+        return isset($this->permissionNameSet[$name]);
+    }
+
+    public function forgetPermissionCache(): void
+    {
+        $this->permissionNameSet = null;
+        $this->unsetRelation('permissions');
     }
 
     public function canAccess(string ...$permissions): bool
     {
-        if ($this->isAdmin()) {
-            return true;
-        }
-
         foreach ($permissions as $permission) {
             if ($this->hasPermission($permission)) {
                 return true;
