@@ -227,6 +227,20 @@
             border-radius: 8px;
             box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
         }
+        @media (max-width: 991.98px) {
+            #toast-container.toast-top-center {
+                top: 50%;
+                left: 50%;
+                right: auto;
+                transform: translate(-50%, -50%);
+                width: calc(100vw - 32px);
+                max-width: 380px;
+            }
+            #toast-container.toast-top-center > div {
+                width: 100%;
+                margin: 0;
+            }
+        }
     </style>
     <script>
         $(document).ready(function() {
@@ -234,7 +248,7 @@
             toastr.options = {
                 "closeButton": true,
                 "progressBar": true,
-                "positionClass": "toast-top-right",
+                "positionClass": window.matchMedia('(max-width: 991.98px)').matches ? 'toast-top-center' : 'toast-top-right',
                 "showDuration": "300",
                 "hideDuration": "1000",
                 "timeOut": "5000",

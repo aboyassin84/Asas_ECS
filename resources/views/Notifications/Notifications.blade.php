@@ -369,13 +369,14 @@
 @media (max-width: 991.98px) {
     #documentToast,
     #documentToast.show {
-        width: auto !important;
-        max-width: none;
-        left: 12px !important;
-        right: 62px !important;
-        top: max(12px, env(safe-area-inset-top, 0px)) !important;
-        transform: none !important;
-        z-index: 1025;
+        width: calc(100vw - 32px) !important;
+        max-width: 380px;
+        left: 50% !important;
+        right: auto !important;
+        top: 50% !important;
+        bottom: auto !important;
+        transform: translate(-50%, -50%) !important;
+        z-index: 20040;
     }
 }
 
@@ -385,6 +386,43 @@
 // =============== المتغيرات الأساسية ===============
 let toastShown = false;
 let soundInterval = null;
+
+function showOsInboxNotification(total, documentsCount, repliesCount, chatsCount) {
+    if (window.ECS_IMPERSONATING) return;
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+    const parts = [];
+    if (documentsCount) parts.push(documentsCount + ' وثيقة');
+    if (repliesCount) parts.push(repliesCount + ' رد');
+    if (chatsCount) parts.push(chatsCount + ' محادثة');
+    const body = parts.length ? parts.join(' • ') : ('لديك ' + total + ' إشعار جديد');
+    const title = 'منظومة المراسلات';
+    const icon = @json(asset('pwa/notify-icon.png'));
+    const options = {
+        body: body,
+        icon: icon,
+        badge: icon,
+        tag: 'ecs-inbox',
+        renotify: true,
+        dir: 'rtl',
+        lang: 'ar',
+        vibrate: [140, 70, 140]
+    };
+
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+        navigator.serviceWorker.ready.then(function (reg) {
+            if (reg.showNotification) {
+                return reg.showNotification(title, options);
+            }
+            new Notification(title, options);
+        }).catch(function () {
+            try { new Notification(title, options); } catch (e) {}
+        });
+        return;
+    }
+
+    try { new Notification(title, options); } catch (e) {}
+}
 
 const toastEl = document.getElementById('documentToast');
 const docCountEl = document.getElementById('doc-count');
@@ -514,6 +552,7 @@ if (toastEl && docCountEl && ccCountEl && replyCountEl && chatCountEl) {
                     if (!toastShown) {
                         updateNotificationTime();
                         toast.show();
+                        showOsInboxNotification(total, documentsCount, repliesCount, chatsCount);
                         
                         // تشغيل الصوت أول مرة
                         playNotificationSound();

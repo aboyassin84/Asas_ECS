@@ -561,20 +561,28 @@
     /* تحسين الاستجابة للشاشات الصغيرة */
     @media (max-width: 768px) {
         .page-header {
-            padding: 14px 0 16px;
-            margin-bottom: 12px;
-            border-radius: 0 0 16px 16px;
+            padding: 18px 8px 20px;
+            margin: 0 -10px 14px;
+            border-radius: 0 0 22px 22px;
         }
         .rem-hero {
             flex-direction: column;
-            align-items: stretch;
-            gap: 12px;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
         }
-        .rem-hero h1 { font-size: 1.2rem; }
-        .rem-hero p { font-size: 12px; }
+        .rem-hero__text { width: 100%; }
+        .rem-kicker {
+            letter-spacing: .28em;
+            font-size: 10px;
+        }
+        .rem-hero h1 { font-size: 1.28rem; }
+        .rem-hero p { font-size: 12px; margin-inline: auto; max-width: 260px; }
         .rem-hero__actions {
             display: grid;
             grid-template-columns: 1fr 1fr;
+            width: 100%;
+            max-width: 360px;
         }
         .rem-hero__actions .btn {
             width: 100%;

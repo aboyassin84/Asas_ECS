@@ -3,9 +3,8 @@
     <div class="impersonation-banner__text">
         <i class="fas fa-eye"></i>
         <span>
-            وضع العرض فقط — تشاهد حساب
-            <strong>{{ auth()->user()->name ?? 'مستخدم' }}</strong>
-            كما يراه تماماً
+            <span class="impersonation-banner__title">وضع العرض فقط</span>
+            <span class="impersonation-banner__detail">تشاهد حساب <strong>{{ auth()->user()->name ?? 'مستخدم' }}</strong></span>
             @if(!empty($impersonatorName))
                 <span class="impersonation-banner__actor">حسابك: {{ $impersonatorName }}</span>
             @endif
@@ -66,6 +65,41 @@ body.is-impersonating {
     font-weight: 800;
     padding: 7px 14px;
     font-size: .85rem;
+}
+.impersonation-banner__title { display: inline; }
+.impersonation-banner__detail { display: inline; }
+@media (max-width: 991.98px) {
+    .impersonation-banner {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        gap: 8px;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    .impersonation-banner__text {
+        flex-direction: column;
+        gap: 4px;
+        font-size: .78rem;
+        line-height: 1.4;
+        font-weight: 600;
+    }
+    .impersonation-banner__title {
+        display: block;
+        font-weight: 800;
+        font-size: .85rem;
+    }
+    .impersonation-banner__detail { display: block; }
+    .impersonation-banner__actor {
+        display: block;
+        margin: 4px auto 0;
+        width: fit-content;
+    }
+    .impersonation-banner form { width: 100%; }
+    .impersonation-banner__exit {
+        width: 100%;
+        padding: 10px 14px;
+    }
+    body.is-impersonating { padding-bottom: 128px; }
 }
 @media print {
     .impersonation-banner { display: none !important; }

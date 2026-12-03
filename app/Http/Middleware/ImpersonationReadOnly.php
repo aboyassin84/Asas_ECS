@@ -12,6 +12,11 @@ class ImpersonationReadOnly
 {
     public function handle(Request $request, Closure $next)
     {
+        $route = optional($request->route())->getName();
+        if (in_array($route, ['impersonation.stop', 'impersonation.start'], true)) {
+            return $next($request);
+        }
+
         if (! Impersonation::active()) {
             return $next($request);
         }
@@ -23,11 +28,6 @@ class ImpersonationReadOnly
 
             throw new HttpException(403, 'وضع التقمص للعرض فقط. لا يمكن حفظ أو تعديل أي بيانات.');
         });
-
-        $route = optional($request->route())->getName();
-        if ($route === 'impersonation.stop') {
-            return $next($request);
-        }
 
         if (in_array($request->method(), ['GET', 'HEAD', 'OPTIONS'], true)) {
             return $next($request);
@@ -43,6 +43,10 @@ class ImpersonationReadOnly
     private function isReadSql(string $sql): bool
     {
         $sql = ltrim(preg_replace('/^\/\*.*?\*\//s', '', $sql) ?? $sql);
+
+        if (preg_match('/`(sessions|cache|jobs|failed_jobs)`/i', $sql) || preg_match('/\b(sessions|cache)\b/i', $sql)) {
+            return true;
+        }
 
         if (preg_match('/^(select|show|describe|desc|explain|set|use)\b/i', $sql)) {
             return true;

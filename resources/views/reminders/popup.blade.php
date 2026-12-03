@@ -31,14 +31,14 @@
     }
     @media (max-width: 991.98px) {
         #reminderNotification {
-            top: auto !important;
-            bottom: max(72px, env(safe-area-inset-bottom, 0px)) !important;
+            top: 50% !important;
+            bottom: auto !important;
             left: 50% !important;
             right: auto !important;
-            transform: translateX(-50%);
-            width: calc(100vw - 24px);
-            max-width: 360px;
-            z-index: 1055 !important;
+            transform: translate(-50%, -50%);
+            width: calc(100vw - 32px);
+            max-width: 380px;
+            z-index: 20040 !important;
         }
         #reminderNotification .card { width: 100% !important; }
     }

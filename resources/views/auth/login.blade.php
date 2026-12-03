@@ -189,6 +189,17 @@
         }
 
         .brand { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 28px; }
+        .brand .app-kicker {
+            display: inline-block;
+            margin-bottom: 8px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 168, 86, .35);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .18em;
+        }
         .brand img {
             width: 200px; height: 120px; object-fit: contain; border-radius: 18px;
             background: #fff; border: 2px solid var(--gold);
@@ -265,16 +276,42 @@
         @keyframes spin { to { transform: rotate(360deg); } }
 
         .producer {
-            margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line);
-            text-align: center; font-size: 13px; color: var(--muted);
+            margin-top: auto; padding-top: 18px;
+            text-align: center; font-size: 11px; color: var(--muted);
         }
-        .producer a { color: var(--gold); font-weight: 700; text-decoration: none; }
-        .producer a:hover { text-decoration: underline; }
 
-        @media (max-width: 480px) {
-            .login-card { padding: 32px 22px 24px; }
-            .brand img { width: 160px; height: 96px; }
-            .brand .name { font-size: 18px; }
+        @media (max-width: 767.98px) {
+            html, body { height: auto; min-height: 100%; overflow: auto; }
+            body { background: #0b0d10; }
+            .login-fx { display: none; }
+            .login-container {
+                padding: 0;
+                align-items: stretch;
+            }
+            .login-card {
+                max-width: none;
+                min-height: 100vh;
+                min-height: 100dvh;
+                border-radius: 0;
+                border: 0;
+                padding: max(28px, env(safe-area-inset-top, 0px)) 22px max(18px, env(safe-area-inset-bottom, 0px));
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                box-shadow: none;
+            }
+            .login-card::after { display: none; }
+            .brand { margin-bottom: 22px; }
+            .brand img {
+                width: 92px; height: 92px; object-fit: cover; border-radius: 24px;
+                margin-bottom: 14px;
+            }
+            .brand .name { font-size: 1.15rem; }
+            .brand .sub { font-size: 13px; }
+            .brand .tagline { font-size: 12px; }
+            .control input { height: 50px; font-size: 16px; }
+            .login-btn { height: 52px; font-size: 16px; border-radius: 14px; }
+            .producer { margin-top: 22px; font-size: 10px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -305,6 +342,7 @@
         <main class="login-card">
             <div class="brand">
                 <img src="{{ asset('img/asas-logo.jpg') }}" alt="{{ config('app.company_name') }}">
+                <div class="app-kicker">ECS</div>
                 <div class="name">{{ config('app.company_name') }}</div>
                 <div class="sub">منظومة المراسلات الإلكترونية</div>
                 <div class="tagline">اتصال فعّال • تبادل آمن • متابعة دقيقة</div>
@@ -357,7 +395,7 @@
             </form>
 
             <div class="producer">
-                {{ config('app.company_name') }}
+                &copy; {{ date('Y') }} {{ config('app.company_name') }}
             </div>
         </main>
     </div>

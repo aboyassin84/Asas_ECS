@@ -68,16 +68,20 @@ class Impersonation
             abort(403);
         }
 
+        $actorId = $actor->id;
+        $actorName = $actor->name;
+
         Auth::login($target, false);
 
         session([
-            self::SESSION_ID => $actor->id,
-            self::SESSION_NAME => $actor->name,
+            self::SESSION_ID => $actorId,
+            self::SESSION_NAME => $actorName,
         ]);
+        session()->save();
 
         Log::info('Impersonation started (view only)', [
-            'actor_id' => $actor->id,
-            'actor_name' => $actor->name,
+            'actor_id' => $actorId,
+            'actor_name' => $actorName,
             'target_id' => $target->id,
             'target_name' => $target->name,
         ]);
