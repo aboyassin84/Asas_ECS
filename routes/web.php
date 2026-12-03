@@ -54,6 +54,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/permissions/user/{user}', [PermissionController::class, 'getUserPermissions'])->name('permissions.user');
     Route::put('/permissions/user/{user}/update', [PermissionController::class, 'updateUserPermissions'])->name('permissions.update-user');
 
+    Route::get('/impersonation', [\App\Http\Controllers\ImpersonationController::class, 'index'])->name('impersonation.index');
+    Route::post('/impersonation/stop', [\App\Http\Controllers\ImpersonationController::class, 'stop'])->name('impersonation.stop');
+    Route::post('/impersonation/{user}', [\App\Http\Controllers\ImpersonationController::class, 'start'])->name('impersonation.start');
+
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::post('/users/{id}/status', [UserController::class, 'updateStatus'])->name('users.updateStatus');
     Route::get('/profiles', [UserProfileController::class, 'index'])->name('profiles.index');

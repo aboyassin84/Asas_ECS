@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\BookStock;
 use App\Models\Notification;
 use App\Observers\NotificationObserver;
+use App\Support\Impersonation;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
@@ -29,6 +30,12 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
         Notification::observe(NotificationObserver::class);
+
+        View::composer('*', function ($view) {
+            $impersonating = ! app()->runningInConsole() && Impersonation::active();
+            $view->with('impersonating', $impersonating);
+            $view->with('impersonatorName', $impersonating ? Impersonation::actorName() : null);
+        });
 
         View::composer(['layouts.app', 'layouts.navigation'], function ($view) {
             $payload = [

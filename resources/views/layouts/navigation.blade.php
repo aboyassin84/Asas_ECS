@@ -320,6 +320,10 @@
                  <li><a class="dropdown-item" href="{{ route('users.index') }}"><i class="fas fa-users me-2"></i>
                             إدارة المستخدمين</a></li>
             @endcan
+            @if(empty($impersonating) && auth()->check() && \App\Support\Impersonation::allowed(auth()->user()))
+                <li><a class="dropdown-item" href="{{ route('impersonation.index') }}"><i class="fas fa-user-secret me-2"></i>
+                        تقمص حساب</a></li>
+            @endif
                 @canany(['permissions.view', 'users.create'])
                     @can('permissions.view')
                     <li><a class="dropdown-item" href="{{ route('permissions.index') }}"><i class="fas fa-key me-2"></i>

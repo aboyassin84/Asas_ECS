@@ -4,6 +4,12 @@
     if (!gate) {
         return;
     }
+    if (window.ECS_IMPERSONATING) {
+        gate.hidden = true;
+        const dockEl = document.getElementById('pwaInstallDock');
+        if (dockEl) dockEl.hidden = true;
+        return;
+    }
 
     const installBtn = document.getElementById('pwaInstallBtn');
     const dock = document.getElementById('pwaInstallDock');

@@ -163,4 +163,4 @@
         relaxGate: @json(! app()->environment('production') || ! request()->secure()),
     };
 </script>
-<script src="{{ \App\Support\PwaUrl::staticUrl('js/pwa-gate.js') }}?v=3"></script>
+<script src="{{ \App\Support\PwaUrl::staticUrl('js/pwa-gate.js') }}?v=4"></script>

@@ -47,6 +47,7 @@ return [
         'notifications.unread.count',
         'reminders.*',
         'pwa.*', 'push.*',
+        'impersonation.*',
         'uri:manifest.webmanifest', 'uri:sw.js',
     ],
 

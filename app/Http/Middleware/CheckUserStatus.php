@@ -10,8 +10,7 @@ class CheckUserStatus
 {
     public function handle(Request $request, Closure $next)
     {
-        // إذا كان المستخدم مسجل دخول وحالته غير نشطة
-        if (Auth::check() && Auth::user()->status === 'inactive') {
+        if (Auth::check() && Auth::user()->status === 'inactive' && ! \App\Support\Impersonation::active()) {
             Auth::logout();
 
             return redirect()->route('login')->with('error', 'حسابك غير نشط، تواصل مع الإدارة.');

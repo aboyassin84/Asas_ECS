@@ -50,6 +50,12 @@
                                             <td>
                                                 <button type="submit" class="btn btn-sm btn-primary">تحديث</button>
                                                 </form>
+                                                @if(empty($impersonating) && \App\Support\Impersonation::allowed(auth()->user()) && \App\Support\Impersonation::canViewTarget(auth()->user(), $user))
+                                                    <form action="{{ route('impersonation.start', $user) }}" method="POST" class="mt-2">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-sm btn-outline-warning">عرض حسابه</button>
+                                                    </form>
+                                                @endif
                                             </td>
                                         </tr>
                                     @endif

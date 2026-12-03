@@ -39,6 +39,7 @@ class Kernel extends HttpKernel
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             \App\Http\Middleware\SetLocale::class,
             \App\Http\Middleware\CheckUserStatus::class,
+            \App\Http\Middleware\ImpersonationReadOnly::class,
             \App\Http\Middleware\EnforceRoutePermission::class,
         ],
 

@@ -37,7 +37,8 @@
     @include('layouts.prefs')
 </head>
 
-<body class="d-flex flex-column min-vh-100 app-shell">
+<body class="d-flex flex-column min-vh-100 app-shell {{ !empty($impersonating) ? 'is-impersonating' : '' }}">
+    <script>window.ECS_IMPERSONATING = @json(!empty($impersonating));</script>
     @include('partials.pwa-splash')
     @include('partials.pwa-gate')
     <div class="flex-grow-1">
@@ -273,9 +274,30 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
+
+        @if(!empty($impersonating))
+        $(document).ajaxSend(function (event, xhr, settings) {
+            var method = (settings.type || 'GET').toUpperCase();
+            var url = settings.url || '';
+            if (['POST', 'PUT', 'PATCH', 'DELETE'].indexOf(method) === -1) {
+                return;
+            }
+            if (url.indexOf('/impersonation/stop') !== -1) {
+                return;
+            }
+            if ((settings.data && String(settings.data).indexOf('draw=') !== -1)) {
+                return;
+            }
+            xhr.abort();
+            if (window.toastr) {
+                toastr.warning('وضع التقمص للعرض فقط. لا يمكن تنفيذ هذا الإجراء.');
+            }
+        });
+        @endif
     </script>
         @include('Notifications.Notifications')
         @include('reminders.popup')
+        @include('partials.impersonation-banner')
 
 
 

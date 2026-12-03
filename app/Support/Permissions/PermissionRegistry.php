@@ -17,7 +17,19 @@ class PermissionRegistry
 
     public function __construct()
     {
-        $this->config = config('permission_modules');
+        $loaded = config('permission_modules');
+        if (! is_array($loaded) || ! isset($loaded['modules'])) {
+            $path = config_path('permission_modules.php');
+            $loaded = is_file($path) ? require $path : [];
+        }
+
+        if (! is_array($loaded) || ! isset($loaded['modules'])) {
+            throw new \RuntimeException(
+                'ملف config/permission_modules.php غير موجود أو غير محمّل. ارفعه ثم نفّذ: php artisan config:clear'
+            );
+        }
+
+        $this->config = $loaded;
 
         foreach ($this->config['modules'] as $module => $definition) {
             $this->groupModules[$definition['group']][] = $module;

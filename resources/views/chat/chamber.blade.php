@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $room->title }}</title>
     @include('partials.pwa-head')
+    <script>window.ECS_IMPERSONATING = @json(!empty($impersonating));</script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     @include('layouts.prefs')
@@ -124,7 +125,7 @@
         }
     </style>
 </head>
-<body>
+<body class="{{ !empty($impersonating) ? 'is-impersonating' : '' }}">
     @include('partials.pwa-splash')
     @include('partials.pwa-gate')
 <div class="stars"></div>
@@ -353,5 +354,6 @@
     }
 })();
 </script>
+@include('partials.impersonation-banner')
 </body>
 </html>
