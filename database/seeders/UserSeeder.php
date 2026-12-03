@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 use App\Models\Permission;
-use Illuminate\Support\Facades\DB;
 
 
 
@@ -25,7 +24,7 @@ class UserSeeder extends Seeder
         ]);
 
         // إنشاء الصلاحيات
-        $permissions = ['الإدارة المركزية', 'منظومة', 'المدير', 'التقارير', 'إضافة', 'تعديل', 'حذف'];
+        $permissions = PermissionSeeder::NAMES;
         foreach ($permissions as $permission) {
             Permission::firstOrCreate(['name' => $permission]);
         }

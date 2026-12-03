@@ -19,8 +19,7 @@ class PermissionMiddleware
     {
         $user = Auth::user();
 
-        if (!$user || !$user->permissions->contains('name', $permission)) {
-            // إذا لم يكن للمستخدم الصلاحية المطلوبة، ارجع بخطأ 403
+        if (! $user || ! $user->canAccess($permission)) {
             abort(403, 'ليس لديك صلاحية الوصول لهذه الصفحة');
         }
 

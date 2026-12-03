@@ -59,6 +59,21 @@ class User extends Authenticatable
         return $this->permissions()->where('name', $permissionName)->exists();
     }
 
+    public function canAccess(string ...$permissions): bool
+    {
+        if ($this->isAdmin()) {
+            return true;
+        }
+
+        foreach ($permissions as $permission) {
+            if ($this->hasPermission($permission)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public function profile()
     {
         return $this->hasOne(UserProfile::class);

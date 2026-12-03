@@ -28,6 +28,14 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
+        Gate::before(function (User $user) {
+            if ($user->isAdmin()) {
+                return true;
+            }
+
+            return null;
+        });
+
         try {
             if (! Schema::hasTable('permissions')) {
                 return;

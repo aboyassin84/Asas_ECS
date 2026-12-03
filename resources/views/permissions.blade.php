@@ -1,4 +1,4 @@
-@if(auth()->user()->isAdmin() || auth()->user()->can('منظومة'))
+@if(auth()->user()->canAccess('منظومة'))
 @extends('layouts.app')
 
 

@@ -69,16 +69,7 @@
     </a>
 
 
-@if(
-    auth()->user()->isAdmin()
-    || auth()->user()->can('المدير')
-    || (auth()->user()->profile && (
-        auth()->user()->profile->department === 'الموارد البشرية'
-        || auth()->user()->profile->department === 'الشؤون الادارية'
-        || auth()->user()->profile->job_title === 'مدير الشؤون الادارية'
-        || auth()->user()->profile->job_title === 'مدير إدارة الشؤون الادارية'
-    ))
-)
+@if(auth()->user()->canAccess('الموارد'))
 
 
    <!-- 👥 الموارد البشرية -->
@@ -205,64 +196,6 @@
                     </div>
                     <div class="card-badge">
                         <i class="fas fa-comment"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- قسم التحليلات والرسوم البيانية -->
-            <div class="analytics-section">
-                <div class="chart-container">
-                    <div class="chart-header">
-                        <h3 class="chart-title">
-                            <i class="fas fa-chart-line me-2"></i>
-                            تحليلات الوثائق الشهرية
-                        </h3>
-                        <div class="chart-legend">
-                            <div class="legend-item">
-                                <span class="legend-color sent"></span>
-                                <span class="legend-text">المرسلة</span>
-                            </div>
-                            <div class="legend-item">
-                                <span class="legend-color received"></span>
-                                <span class="legend-text">الواردة</span>
-                            </div>
-                            <div class="legend-item">
-                                <span class="legend-color cc"></span>
-                                <span class="legend-text">نسخ CC</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="chart-wrapper">
-                        <canvas id="documentsChart"></canvas>
-                    </div>
-                </div>
-
-                <!-- إحصائيات الفئات -->
-                <div class="categories-sidebar">
-                    <div class="sidebar-header">
-                        <h4 class="sidebar-title">
-                            <i class="fas fa-tags me-2"></i>
-                            التوزيع حسب الفئة
-                        </h4>
-                    </div>
-                    <div class="categories-list">
-                        @forelse ($categoriesCount as $category => $count)
-                            <div class="category-item">
-                                <div class="category-info">
-                                    <span class="category-name">{{ $category ?: 'بدون فئة' }}</span>
-                                    <span class="category-count">{{ $count }}</span>
-                                </div>
-                                <div class="category-bar">
-                                    <div class="category-progress" 
-                                         style="width: {{ ($count / max($categoriesCount)) * 80 + 20 }}%"></div>
-                                </div>
-                            </div>
-                        @empty
-                            <div class="empty-state">
-                                <i class="fas fa-folder-open"></i>
-                                <p>لا توجد وثائق هذا الشهر</p>
-                            </div>
-                        @endforelse
                     </div>
                 </div>
             </div>
@@ -456,6 +389,68 @@
                     </div>
                 </div>
             </div>
+
+            <section class="dash-insights" aria-label="تحليلات الشهر">
+                <div class="dash-insights__head">
+                    <span>تحليلات مستقلة</span>
+                    <h2>نظرة على حركة الوثائق هذا الشهر</h2>
+                </div>
+                <div class="analytics-section">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title">
+                                <i class="fas fa-chart-line me-2"></i>
+                                تحليلات الوثائق الشهرية
+                            </h3>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color sent"></span>
+                                    <span class="legend-text">المرسلة</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color received"></span>
+                                    <span class="legend-text">الواردة</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color cc"></span>
+                                    <span class="legend-text">نسخ CC</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="documentsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="categories-sidebar">
+                        <div class="sidebar-header">
+                            <h4 class="sidebar-title">
+                                <i class="fas fa-tags me-2"></i>
+                                التوزيع حسب الفئة
+                            </h4>
+                        </div>
+                        <div class="categories-list">
+                            @forelse ($categoriesCount as $category => $count)
+                                <div class="category-item">
+                                    <div class="category-info">
+                                        <span class="category-name">{{ $category ?: 'بدون فئة' }}</span>
+                                        <span class="category-count">{{ $count }}</span>
+                                    </div>
+                                    <div class="category-bar">
+                                        <div class="category-progress"
+                                             style="width: {{ ($count / max($categoriesCount)) * 80 + 20 }}%"></div>
+                                    </div>
+                                </div>
+                            @empty
+                                <div class="empty-state">
+                                    <i class="fas fa-folder-open"></i>
+                                    <p>لا توجد وثائق هذا الشهر</p>
+                                </div>
+                            @endforelse
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
     </div>
 
@@ -1234,12 +1229,40 @@
             }
         }
 
+        .dash-insights {
+            margin-top: 36px;
+            padding: 22px 18px 8px;
+            border-radius: 22px;
+            background:
+                radial-gradient(circle at 0 0, rgba(212,168,86,.12), transparent 42%),
+                #f7f4ee;
+            border: 1px solid rgba(18, 22, 27, .08);
+        }
+        .dash-insights__head {
+            margin-bottom: 16px;
+            padding: 0 6px;
+        }
+        .dash-insights__head span {
+            display: block;
+            font-size: 11px;
+            letter-spacing: .14em;
+            color: #b88a33;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .dash-insights__head h2 {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #12161b;
+        }
+
         /* قسم التحليلات */
         .analytics-section {
             display: grid;
             grid-template-columns: 2fr 1fr;
-            gap: 30px;
-            margin-bottom: 40px;
+            gap: 22px;
+            margin-bottom: 12px;
         }
 
         .chart-container {
@@ -1718,6 +1741,12 @@
                 gap: 8px;
             }
 
+            .dash-insights {
+                margin-top: 22px;
+                padding: 14px 10px 6px;
+                border-radius: 18px;
+            }
+            .dash-insights__head h2 { font-size: 1rem; }
             .analytics-section,
             .documents-grid {
                 grid-template-columns: 1fr !important;

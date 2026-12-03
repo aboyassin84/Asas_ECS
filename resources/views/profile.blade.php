@@ -2,7 +2,7 @@
 @section('title', 'الملفات الرسمية للموظفين')
 
 @section('content')
-   @if(auth()->user()->isAdmin() || auth()->user()->can('المدير'))
+   @if(auth()->user()->canAccess('المدير'))
     <div class="container">
         <div class="col-lg-12 col-md-10 mx-auto">
             <div class="page-surface">

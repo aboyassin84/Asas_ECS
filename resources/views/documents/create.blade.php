@@ -18,11 +18,7 @@
                     </a>
                 </div>
 
-                @if(
-                    auth()->user()->isAdmin()
-                    || auth()->user()->can('المدير')
-                    || (auth()->user()->profile && in_array(auth()->user()->profile->department, ['الموارد البشرية', 'الشؤون الادارية'], true))
-                )
+                @if(auth()->user()->canAccess('الموارد'))
                 <h5 class="mb-3 fw-bold">الموارد البشرية</h5>
                 <div class="choice-grid">
                     <a href="{{ route('hr.hiring') }}" class="choice-card"><i class="fas fa-user-plus"></i> قرار تعيين</a>

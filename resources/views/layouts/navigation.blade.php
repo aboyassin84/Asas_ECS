@@ -89,16 +89,7 @@
             </a>
         </li>
 
-@if(
-    auth()->user()->isAdmin()
-    || auth()->user()->can('المدير')
-    || (auth()->user()->profile && (
-        auth()->user()->profile->department === 'الشؤون الادارية'
-        || auth()->user()->profile->department === 'الموارد البشرية'
-        || auth()->user()->profile->job_title === 'مدير إدارة الشؤون الادارية'
-        || auth()->user()->profile->job_title === 'مدير الشؤون الادارية'
-    ))
-)
+@if(auth()->user()->canAccess('الموارد'))
 
    <!-- 👥 الموارد البشرية -->
 
@@ -225,7 +216,7 @@
         <!--</li>-->
         
         
-        @if(auth()->user()->isAdmin() || auth()->user()->can('المدير'))
+        @if(auth()->user()->canAccess('المخازن'))
       {{-- ========== تنبيه المخزون المنخفض ========== --}}
         @if($lowStockCount > 0)
         <li class="nav-item">
@@ -277,7 +268,7 @@
             </ul>
         </li>
          @endif
-           @if(auth()->user()->isAdmin() || auth()->user()->can('التقارير') || auth()->user()->can('المدير'))
+           @if(auth()->user()->canAccess('التقارير'))
         <!-- 📚 تقارير عامة -->
         <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="bookSerialsDropdown" role="button"
@@ -317,7 +308,7 @@
                             class="fas fa-sliders-h me-2"></i> المظهر والصوت</a></li>
                 <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i
                             class="fas fa-user-edit me-2"></i> الملف الشخصي</a></li>
-            @if(auth()->user()->isAdmin() || auth()->user()->can('المدير'))
+            @if(auth()->user()->canAccess('المدير'))
                 <!-- 📂 الملفات الرسمية -->
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('profiles.index') }}">
@@ -328,7 +319,7 @@
                  <li><a class="dropdown-item" href="{{ route('users.index') }}"><i class="fas fa-users me-2"></i>
                             إدارة المستخدمين</a></li>
             @endif
-                @if(auth()->user()->isAdmin() || auth()->user()->can('منظومة'))
+                @if(auth()->user()->canAccess('منظومة'))
                     <li><a class="dropdown-item" href="{{ route('permissions.index') }}"><i class="fas fa-key me-2"></i>
                             الصلاحيات</a></li>
                     <li><a class="dropdown-item" href="{{ route('register') }}"><i class="fas fa-user-plus me-2"></i>

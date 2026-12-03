@@ -39,14 +39,12 @@ Route::middleware(['auth'])->group(function () {
     // الصفحة الرئيسية
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-    // التقاريـــــر
-    Route::get('/reports/hr-dashboard', [ReportsController::class, 'hrDashboard'])->name('reports.hr_dashboard');
-    
-        // تقارير أداء الموظفين
-// تقارير أداء الموظفين
-Route::get('/reports/employees-performance', [ReportsController::class, 'employeesPerformance'])->name('reports.employees-performance');
-Route::get('/reports/employees-performance-debug', [ReportsController::class, 'employeesPerformance'])->name('reports.employees-performance-debug');
-Route::get('/reports/inspect-user/{userId}', [ReportsController::class, 'inspectUser'])->name('reports.inspect-user');
+    Route::middleware('permission:التقارير')->group(function () {
+        Route::get('/reports/hr-dashboard', [ReportsController::class, 'hrDashboard'])->name('reports.hr_dashboard');
+        Route::get('/reports/employees-performance', [ReportsController::class, 'employeesPerformance'])->name('reports.employees-performance');
+        Route::get('/reports/employees-performance-debug', [ReportsController::class, 'employeesPerformance'])->name('reports.employees-performance-debug');
+        Route::get('/reports/inspect-user/{userId}', [ReportsController::class, 'inspectUser'])->name('reports.inspect-user');
+    });
 
 
     // إدارة الملف الشخصي
@@ -54,19 +52,19 @@ Route::get('/reports/inspect-user/{userId}', [ReportsController::class, 'inspect
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // إدارة الصلاحيات
-    Route::get('/permissions', [PermissionController::class, 'index'])->name('permissions.index');
-    Route::post('/permissions', [PermissionController::class, 'store'])->name('permissions.store');
-    Route::post('/permissions/assign', [PermissionController::class, 'assign'])->name('permissions.assign');
-    Route::put('/permissions/update-user/{user}', [PermissionController::class, 'updateUserPermissions'])->name('permissions.update-user');
+    Route::middleware('permission:منظومة')->group(function () {
+        Route::get('/permissions', [PermissionController::class, 'index'])->name('permissions.index');
+        Route::post('/permissions', [PermissionController::class, 'store'])->name('permissions.store');
+        Route::post('/permissions/assign', [PermissionController::class, 'assign'])->name('permissions.assign');
+        Route::put('/permissions/update-user/{user}', [PermissionController::class, 'updateUserPermissions'])->name('permissions.update-user');
+    });
 
-    // إدارة المستخدمين
-    Route::get('/users', [UserController::class, 'index'])->name('users.index');
-    Route::post('/users/{id}/status', [UserController::class, 'updateStatus'])->name('users.updateStatus');
-
-    // إدارة الملفات الشخصية
-    Route::get('/profiles', [UserProfileController::class, 'index'])->name('profiles.index');
-    Route::put('/profiles/{user}', [UserProfileController::class, 'update'])->name('profiles.update');
+    Route::middleware('permission:المدير')->group(function () {
+        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        Route::post('/users/{id}/status', [UserController::class, 'updateStatus'])->name('users.updateStatus');
+        Route::get('/profiles', [UserProfileController::class, 'index'])->name('profiles.index');
+        Route::put('/profiles/{user}', [UserProfileController::class, 'update'])->name('profiles.update');
+    });
 
     // صفحة اختيار نوع الوثيقة
     Route::get('/documents/create', function () {
@@ -168,15 +166,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
 
 
+    Route::middleware('permission:المخازن')->group(function () {
     Route::resource('book-types', BookTypeController::class)->names([
         'index' => 'book-types.index',
         'store' => 'book-types.store',
         'update' => 'book-types.update',
         'destroy' => 'book-types.destroy',
-    ])->middleware(['auth']); // أو أي middleware تستخدمه
-    
-    
-    
+    ]);
+
     Route::prefix('books')->group(function () {
         Route::get('/transactions', [BookTransactionController::class, 'index'])->name('book-transactions.index');
         Route::post('/receipt', [BookTransactionController::class, 'storeReceipt'])->name('book-transactions.receipt');
@@ -193,8 +190,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/book-returns/stats', [BookReturnController::class, 'getStats'])->name('book-returns.stats');
     
     });
-    
-    
+    });
+
     Route::post('/push/subscribe', [PushController::class, 'subscribe'])->name('push.subscribe');
     Route::post('/push/unsubscribe', [PushController::class, 'unsubscribe'])->name('push.unsubscribe');
     Route::post('/push/notifications/{id}/delivered', [PushController::class, 'delivered'])->name('push.delivered');
