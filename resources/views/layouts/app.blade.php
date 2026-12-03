@@ -33,7 +33,7 @@
 
     <link rel="stylesheet" href="{{ asset('/assets/css/rtl.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/app-theme.css') }}?v=dash2">
-    <link rel="stylesheet" href="{{ asset('assets/css/app-mobile.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('assets/css/app-mobile.css') }}?v=5">
     @include('layouts.prefs')
 </head>
 
@@ -233,7 +233,7 @@
                 left: 50%;
                 right: auto;
                 transform: translate(-50%, -50%);
-                width: calc(100vw - 32px);
+                width: min(380px, calc(100% - 32px));
                 max-width: 380px;
             }
             #toast-container.toast-top-center > div {

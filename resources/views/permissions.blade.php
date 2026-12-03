@@ -169,7 +169,12 @@
 .perm-group-header.special { background: linear-gradient(135deg, #8e44ad, #c0392b); }
 .perm-group.open .toggle-icon { transform: rotate(180deg); }
 .toggle-icon { transition: transform .2s; }
+.perm-table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .perm-table th { font-size: .78rem; white-space: nowrap; background: #f5f7fb; }
+@media (max-width: 991.98px) {
+    .perm-page { padding-left: 0; padding-right: 0; max-width: 100%; overflow-x: hidden; }
+    .perm-hero .card-body { padding: 14px !important; }
+}
 .perm-table td { font-size: .85rem; }
 .perm-table .form-check-input { width: 1.15em; height: 1.15em; cursor: pointer; }
 .perm-table .form-check-input:disabled { cursor: not-allowed; }

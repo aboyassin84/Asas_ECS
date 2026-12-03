@@ -36,7 +36,7 @@
             left: 50% !important;
             right: auto !important;
             transform: translate(-50%, -50%);
-            width: calc(100vw - 32px);
+            width: min(380px, calc(100% - 32px));
             max-width: 380px;
             z-index: 20040 !important;
         }

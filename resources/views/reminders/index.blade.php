@@ -562,7 +562,7 @@
     @media (max-width: 768px) {
         .page-header {
             padding: 18px 8px 20px;
-            margin: 0 -10px 14px;
+            margin: 0 0 14px;
             border-radius: 0 0 22px 22px;
         }
         .rem-hero {

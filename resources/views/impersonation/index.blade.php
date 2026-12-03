@@ -15,7 +15,14 @@
 }
 .imp-hero h1 { font-size: 1.45rem; font-weight: 800; margin: 0; }
 .imp-hero p { margin: 8px 0 0; opacity: .82; font-size: .92rem; }
-.imp-search { display: flex; gap: 8px; margin-bottom: 18px; }
+.imp-search { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+@media (max-width: 991.98px) {
+    .imp-page { padding: 8px 0; max-width: 100%; }
+    .imp-hero { padding: 18px 14px; }
+    .imp-hero h1 { font-size: 1.15rem; }
+    .imp-search .form-control { flex: 1 1 140px; min-width: 0; }
+    .imp-btn, .imp-you { min-width: 0; width: 100%; }
+}
 .imp-card {
     background: #fff;
     border: 1px solid #e8edf3;

@@ -369,7 +369,7 @@
 @media (max-width: 991.98px) {
     #documentToast,
     #documentToast.show {
-        width: calc(100vw - 32px) !important;
+        width: min(380px, calc(100% - 32px)) !important;
         max-width: 380px;
         left: 50% !important;
         right: auto !important;

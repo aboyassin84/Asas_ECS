@@ -3,26 +3,75 @@
 }
 
 html, body {
+    width: 100%;
+    max-width: 100%;
     overflow-x: hidden;
 }
 
+img, svg, video, canvas, iframe {
+    max-width: 100%;
+}
+
 @media (max-width: 991.98px) {
+    html, body, .app-shell {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .app-shell > .flex-grow-1,
+    .app-main,
+    .app-main .container,
+    .app-main .container-fluid,
+    .app-page,
+    .page-surface,
+    .card,
+    .card-body {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .app-main {
+        overflow-x: clip;
+    }
+
     .page-hero {
         padding: 16px 14px 14px;
+        max-width: 100%;
     }
 
     .page-body {
         padding: 14px 12px;
-        overflow-x: auto;
+        overflow-x: hidden;
+        max-width: 100%;
     }
 
     .page-surface,
     .app-page {
         border-radius: 14px;
+        overflow-x: hidden;
+    }
+
+    /* Bootstrap .row negative margins overflow the padded app-main */
+    .app-main .row,
+    .page-body .row,
+    .filter-bar.row {
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+        max-width: 100%;
+    }
+
+    .app-main .row > [class*="col-"],
+    .filter-bar.row > [class*="col-"] {
+        padding-right: 6px;
+        padding-left: 6px;
+        min-width: 0;
+        max-width: 100%;
     }
 
     .filter-bar {
         padding: 12px;
+        max-width: 100%;
     }
 
     .filter-bar .row > [class*="col-"],
@@ -36,15 +85,22 @@ html, body {
         max-width: 50%;
     }
 
+    input[type="date"],
+    input[type="datetime-local"],
+    input[type="time"],
+    input[type="month"],
     .form-control,
     .form-select,
     .select2-container .select2-selection--single {
         min-height: 40px;
+        min-width: 0 !important;
+        max-width: 100%;
         font-size: 16px !important;
     }
 
     .select2-container {
         width: 100% !important;
+        max-width: 100% !important;
     }
 
     .choice-grid {
@@ -57,8 +113,12 @@ html, body {
     }
 
     .table-responsive,
-    .dataTables_wrapper {
+    .dataTables_wrapper,
+    .enhanced-table-container,
+    .perm-table-wrap,
+    .app-main *:has(> table) {
         width: 100%;
+        max-width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
     }
@@ -67,6 +127,7 @@ html, body {
     table.dataTable {
         width: max-content !important;
         min-width: 100%;
+        max-width: none;
         table-layout: auto;
         font-size: 12px;
     }
@@ -102,6 +163,7 @@ html, body {
         justify-content: space-between;
         gap: 8px;
         margin: 8px 0 12px;
+        max-width: 100%;
     }
 
     .dataTables_wrapper .dataTables_filter,
@@ -112,10 +174,12 @@ html, body {
         text-align: start !important;
         margin: 0;
         width: auto;
+        max-width: 100%;
     }
 
     .dataTables_wrapper .dataTables_filter {
         flex: 1 1 160px;
+        min-width: 0;
     }
 
     .dataTables_wrapper .dataTables_filter label {
@@ -143,6 +207,8 @@ html, body {
         display: flex;
         gap: 6px;
         flex: 0 0 auto;
+        flex-wrap: wrap;
+        max-width: 100%;
     }
 
     .dt-button,
@@ -182,6 +248,69 @@ html, body {
         min-height: 36px;
         font-size: 13px;
         padding: 6px 10px;
+    }
+
+    .d-flex.justify-content-between,
+    .btn-group,
+    .btn-toolbar {
+        flex-wrap: wrap;
+        max-width: 100%;
+        gap: 8px;
+    }
+
+    .print-container,
+    .print-preview {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: auto;
+    }
+
+    .perm-page,
+    .perm-page .row,
+    .perm-page .table-responsive {
+        max-width: 100%;
+    }
+
+    .imp-search {
+        flex-wrap: wrap;
+    }
+
+    .imp-btn,
+    .imp-you {
+        min-width: 0 !important;
+        width: 100%;
+    }
+
+    .nav-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-tabs .nav-link {
+        white-space: nowrap;
+    }
+
+    .input-group {
+        max-width: 100%;
+        flex-wrap: nowrap;
+    }
+
+    .input-group > .form-control,
+    .input-group > .form-select,
+    .input-group > .input-group-text {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .filter-bar.row > [class*="col-"]:has(input[type="date"]),
+    form.row.g-3 > [class*="col-"]:has(input[type="date"]) {
+        flex: 0 0 50%;
+        max-width: 50%;
     }
 }
 
