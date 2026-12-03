@@ -199,14 +199,87 @@
         margin-bottom: 1rem;
         opacity: 0.5;
     }
+
+    @media (max-width: 991.98px) {
+        .task-alerts-page,
+        .notification-container,
+        .page-header,
+        .notification-section {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        .page-header {
+            padding: 16px 12px 18px;
+            margin: 0 0 12px;
+            border-radius: 18px;
+        }
+        .page-header .container {
+            width: 100%;
+            max-width: 100%;
+            padding: 0;
+        }
+        .task-alerts-head {
+            flex-direction: column;
+            align-items: center !important;
+            text-align: center;
+            gap: 12px;
+        }
+        .task-alerts-head h1 {
+            font-size: 1.22rem;
+            margin: 0;
+        }
+        .task-alerts-head p {
+            font-size: 12px;
+        }
+        .task-alerts-emoji {
+            font-size: 1.6rem !important;
+        }
+        .task-alerts-head .btn {
+            width: 100%;
+            border-radius: 12px;
+        }
+        .notification-container {
+            padding: 0;
+            margin: 0;
+        }
+        .notification-section {
+            padding: 14px 12px;
+            border-radius: 16px;
+        }
+        .section-header {
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 1.1rem;
+            flex: 0 0 auto;
+        }
+        .section-header h3 { font-size: 1rem; }
+        .notification-item {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 12px;
+            gap: 8px;
+        }
+        .notification-badge {
+            align-self: flex-start;
+            white-space: normal;
+        }
+        .notification-content { min-width: 0; }
+        .notification-title { font-size: 1rem; }
+        .notification-actions { align-self: flex-end; }
+    }
 </style>
 
 @section('content')
+<div class="task-alerts-page">
 <div class="page-header">
     <div class="container">
-        <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex justify-content-between align-items-center task-alerts-head">
             <div class="d-flex align-items-center gap-3">
-                <div style="font-size: 3rem;">🔔</div>
+                <div class="task-alerts-emoji" style="font-size: 3rem;">🔔</div>
                 <div>
                     <h1 class="mb-1">تنبيهات المهام</h1>
                     <p class="mb-0 opacity-75">متابعة المهام القادمة والمستحقة</p>
@@ -326,6 +399,7 @@
         </div>
     </div>
     @endif
+</div>
 </div>
 
 @endsection

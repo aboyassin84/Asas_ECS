@@ -16,16 +16,28 @@
         background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
         min-height: 100vh;
     }
+    .reminders-page {
+        max-width: 100%;
+        overflow-x: hidden;
+        padding: 0;
+    }
+    .reminders-inner,
+    .header-content {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 4px;
+    }
     .page-header {
         background: linear-gradient(160deg, #12161b, #1b2129 70%);
         color: white;
-        padding: 1.4rem 0 1.2rem;
+        padding: 1.4rem 12px 1.2rem;
         border-radius: 0 0 22px 22px;
         margin-bottom: 1.25rem;
         box-shadow: 0 8px 24px rgba(18,22,27,.18);
         position: relative;
         overflow: hidden;
         border-bottom: 3px solid #d4a856;
+        max-width: 100%;
     }
     .rem-hero {
         display: flex;
@@ -354,9 +366,18 @@
         grid-template-columns: 1fr 1fr auto auto;
         gap: 1rem;
         align-items: end;
+        max-width: 100%;
     }
     .form-group {
         margin-bottom: 0;
+        min-width: 0;
+        max-width: 100%;
+    }
+    .filter-form input[type="date"] {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
     }
     .form-label {
         font-weight: 600;
@@ -560,40 +581,90 @@
     
     /* تحسين الاستجابة للشاشات الصغيرة */
     @media (max-width: 768px) {
+        .reminders-page,
+        .reminders-inner,
+        .header-content,
+        .page-header,
+        .filter-section,
+        .progress-container,
+        .enhanced-table-container {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        .header-content,
+        .reminders-inner {
+            padding: 0;
+        }
         .page-header {
-            padding: 18px 8px 20px;
-            margin: 0 0 14px;
-            border-radius: 0 0 22px 22px;
+            padding: 16px 12px 18px;
+            margin: 0 0 12px;
+            border-radius: 18px;
         }
         .rem-hero {
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 14px;
+            gap: 12px;
+            width: 100%;
         }
-        .rem-hero__text { width: 100%; }
+        .rem-hero__text { width: 100%; min-width: 0; }
         .rem-kicker {
             letter-spacing: .28em;
             font-size: 10px;
         }
-        .rem-hero h1 { font-size: 1.28rem; }
-        .rem-hero p { font-size: 12px; margin-inline: auto; max-width: 260px; }
+        .rem-hero h1 { font-size: 1.22rem; }
+        .rem-hero p { font-size: 12px; margin-inline: auto; max-width: 240px; }
         .rem-hero__actions {
             display: grid;
             grid-template-columns: 1fr 1fr;
             width: 100%;
-            max-width: 360px;
+            gap: 8px;
         }
         .rem-hero__actions .btn {
             width: 100%;
+            min-width: 0;
             justify-content: center;
             margin: 0 !important;
-            padding: 10px 8px;
-            font-size: 13px;
+            padding: 10px 6px;
+            font-size: 12px;
             border-radius: 12px;
+            white-space: nowrap;
         }
         .page-header::before { display: none; }
-        .filter-section { padding: 12px; border-radius: 14px; }
+        .filter-section {
+            padding: 12px;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .filter-form {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 8px 10px;
+        }
+        .filter-form .form-group {
+            min-width: 0;
+        }
+        .filter-form input[type="date"] {
+            height: 42px;
+            font-size: 13px !important;
+            padding: 4px 6px !important;
+        }
+        .filter-form input[type="date"]::-webkit-datetime-edit,
+        .filter-form input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+            padding: 0;
+            min-width: 0;
+        }
+        .progress-info {
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filter-form .btn-filter,
+        .filter-form .btn-reset {
+            padding: 10px 8px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        .progress-container { padding: 12px; }
+        .floating-alarm-container { display: none !important; }
         .table-header-enhanced {
             padding: 12px;
             flex-direction: column;
@@ -606,8 +677,8 @@
             gap: 0.75rem;
         }
         .task-cell {
-            min-width: 180px;
-            max-width: 220px;
+            min-width: 140px;
+            max-width: 180px;
         }
         .task-title {
             font-size: 0.9rem;
@@ -695,9 +766,9 @@
 </style>
 
 @section('content')
-<div class="card-body" id="container">
+<div class="reminders-page" id="container">
     <div class="page-header">
-        <div class="container header-content">
+        <div class="header-content">
             <div class="rem-hero">
                 <div class="rem-hero__text">
                     <span class="rem-kicker">تذكيراتك</span>
@@ -716,7 +787,7 @@
         </div>
     </div>
 
-    <div class="container">
+    <div class="reminders-inner">
         <!-- فلتر التاريخ -->
         <div class="filter-section">
             <form method="GET" action="{{ route('reminders.index') }}" class="filter-form">
