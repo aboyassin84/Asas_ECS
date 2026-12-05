@@ -33,6 +33,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('manifest.webmanifest', [PwaController::class, 'manifest'])->name('pwa.manifest');
 Route::get('sw.js', [PwaController::class, 'serviceWorker'])->name('pwa.sw');
+Route::get('/files/s', [DocumentController::class, 'signed'])->name('files.signed');
 
 Route::middleware(['auth'])->group(function () {
 
@@ -69,6 +70,7 @@ Route::middleware(['auth'])->group(function () {
     })->name('documents.create');
 
     Route::get('/download/{attachment}', [DocumentController::class, 'download'])->name('attachment.download');
+    Route::get('/attachments/{attachment}/open', [DocumentController::class, 'open'])->name('attachments.open');
     Route::get('/media/{path}', [DocumentController::class, 'media'])->where('path', '.*')->name('files.media');
 
     // إشعارات غير مقروءة

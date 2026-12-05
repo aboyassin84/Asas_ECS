@@ -2,8 +2,11 @@
 
 namespace App\Support;
 
+use App\Models\DocumentAttachment;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Throwable;
 
 class PublicStorage
 {
@@ -77,10 +80,45 @@ class PublicStorage
         $mime = $mime ?: self::mimeFor($name) ?: self::mimeFor($file);
         $disposition = $asAttachment ? 'attachment' : 'inline';
 
-        return Storage::disk($disk)->response($file, $name, [
+        $ascii = preg_replace('/[^\x20-\x7E]/', '_', $name) ?: 'file';
+        $header = $disposition.'; filename="'.$ascii.'"';
+        if ($ascii !== $name) {
+            $header .= "; filename*=UTF-8''".rawurlencode($name);
+        }
+
+        return Storage::disk($disk)->response($file, $ascii, [
             'Content-Type' => $mime,
-            'Content-Disposition' => $disposition.'; filename="'.$name.'"',
+            'Content-Disposition' => $header,
             'X-Content-Type-Options' => 'nosniff',
         ], $disposition);
+    }
+
+    public static function temporaryUrl(DocumentAttachment $attachment, int $minutes = 120): string
+    {
+        $token = Crypt::encryptString(json_encode([
+            'id' => $attachment->id,
+            'exp' => now()->addMinutes($minutes)->timestamp,
+        ]));
+
+        return url('/files/s').'?t='.urlencode($token);
+    }
+
+    public static function attachmentFromToken(?string $token): ?DocumentAttachment
+    {
+        if (! $token) {
+            return null;
+        }
+
+        try {
+            $payload = json_decode(Crypt::decryptString($token), true);
+        } catch (Throwable) {
+            return null;
+        }
+
+        if (! is_array($payload) || ($payload['exp'] ?? 0) < time()) {
+            return null;
+        }
+
+        return DocumentAttachment::find($payload['id'] ?? 0);
     }
 }

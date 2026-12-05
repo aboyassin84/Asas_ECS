@@ -364,7 +364,7 @@
                                         <div class="mt-2">
                                             <div class="d-flex justify-content-center gap-2">
                                                 <!-- زر العرض -->
-                                                <a href="{{ route('attachment.download', $attachment) }}?inline=1"
+                                                <a href="{{ route('attachments.open', $attachment) }}"
                                                    class="btn btn-sm btn-outline-success" target="_blank">
                                                     <i class="fas fa-eye me-1"></i> 
                                                 </a>
@@ -439,7 +439,7 @@
                                                                 KB</small>
                                                         </div>
                                                         <!-- زر عرض -->
-                                                        <a href="{{ route('attachment.download', $attachment) }}?inline=1"
+                                                        <a href="{{ route('attachments.open', $attachment) }}"
                                                            class="btn btn-sm btn-outline-secondary"
                                                            target="_blank" title="عرض">
                                                             <i class="fas fa-eye me-1"></i> 

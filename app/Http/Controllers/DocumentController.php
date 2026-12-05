@@ -267,6 +267,34 @@ private function authorizeAccess(Document $document)
                 });
         }
     }
+    public function open(DocumentAttachment $attachment)
+    {
+        $ext = strtolower((string) pathinfo($attachment->original_name, PATHINFO_EXTENSION));
+        $kind = match (true) {
+            in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg'], true) => 'image',
+            $ext === 'pdf' => 'pdf',
+            in_array($ext, ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'], true) => 'office',
+            default => 'other',
+        };
+
+        $signedUrl = \App\Support\PublicStorage::temporaryUrl($attachment);
+
+        return view('documents.attachment-preview', compact('attachment', 'ext', 'kind', 'signedUrl'));
+    }
+
+    public function signed()
+    {
+        $attachment = \App\Support\PublicStorage::attachmentFromToken(request('t'));
+        abort_unless($attachment, 404, 'الملف غير موجود أو انتهت صلاحية الرابط.');
+
+        return \App\Support\PublicStorage::response(
+            $attachment->file_path,
+            $attachment->original_name,
+            false,
+            $attachment->mime_type
+        );
+    }
+
     public function download(DocumentAttachment $attachment): StreamedResponse
     {
         return \App\Support\PublicStorage::response(
