@@ -46,7 +46,7 @@
                                         <td>{{ $user->profile?->branch ?? '---' }}</td>
                                         <td>
                                             @if($user->profile?->signature_path)
-                                                <img src="{{ asset('public/storage/' . $user->profile->signature_path) }}"
+                                                <img src="{{ \App\Support\PublicStorage::url($user->profile->signature_path) }}"
                                                      alt="التوقيع" height="30">
                                             @else
                                                 <span class="text-muted">لا يوجد</span>
@@ -119,7 +119,7 @@
                                                                    accept=".png,.jpg,.jpeg">
                                                             @if($user->profile?->signature_path)
                                                                 <div class="mt-2">
-                                                                    <img src="{{ asset('public/storage/' . $user->profile->signature_path) }}"
+                                                                    <img src="{{ \App\Support\PublicStorage::url($user->profile->signature_path) }}"
                                                                          height="50" alt="التوقيع">
                                                                 </div>
                                                             @endif

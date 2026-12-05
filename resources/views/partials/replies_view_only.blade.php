@@ -28,7 +28,7 @@
                                     <div class="col-12 col-md-6">
                                         <div class="d-flex align-items-center p-2 border rounded bg-white">
                                             @if ($isImage)
-                                                <img src="{{ asset('public/storage/' . $attachment->file_path) }}" class="me-2" style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;" alt="مرفق">
+                                                <img src="{{ \App\Support\PublicStorage::url($attachment->file_path) }}" class="me-2" style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;" alt="مرفق">
                                             @else
                                                 <i class="fas fa-file-alt fa-2x text-secondary me-2"></i>
                                             @endif
@@ -36,7 +36,7 @@
                                                 <div class="text-truncate">{{ $attachment->original_name }}</div>
                                                 <small class="text-muted">{{ number_format($attachment->size / 1024, 1) }} KB</small>
                                             </div>
-                                            <a href="{{ asset('public/storage/' . $attachment->file_path) }}" class="btn btn-sm btn-outline-success" target="_blank">
+                                            <a href="{{ \App\Support\PublicStorage::url($attachment->file_path) }}" class="btn btn-sm btn-outline-success" target="_blank">
                                                 <i class="fas fa-eye"></i>
                                             </a>
                                             <a href="{{ route('attachment.download', $attachment->id) }}" class="btn btn-sm btn-outline-primary">

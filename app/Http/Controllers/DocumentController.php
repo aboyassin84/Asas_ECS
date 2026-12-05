@@ -268,15 +268,18 @@ private function authorizeAccess(Document $document)
         }
     }
     public function download(DocumentAttachment $attachment): StreamedResponse
-{
-    $filePath = 'public/' . $attachment->file_path;
-
-    if (!Storage::exists($filePath)) {
-        abort(404, 'الملف غير موجود');
+    {
+        return \App\Support\PublicStorage::response(
+            $attachment->file_path,
+            $attachment->original_name,
+            ! request()->boolean('inline')
+        );
     }
 
-    return Storage::download($filePath, $attachment->original_name);
-}
+    public function media(string $path): StreamedResponse
+    {
+        return \App\Support\PublicStorage::response($path);
+    }
 
 
 /**

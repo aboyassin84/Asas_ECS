@@ -85,7 +85,7 @@
         <p style="margin: 2px 10px; font-size: 16px;"><strong>{{ $document->sender->profile?->official_name ?? $document->sender->name }}</strong></p>
         
         @if ($document->sender->profile && $document->sender->profile->signature_path)
-            <img src="{{ asset('public/storage/' . $document->sender->profile->signature_path) }}" height="50" alt="التوقيع الإلكتروني" style="border-bottom: 1px solid #000; padding-bottom: 3px; margin-top: 5px;">
+            <img src="{{ \App\Support\PublicStorage::url($document->sender->profile->signature_path) }}" height="50" alt="التوقيع الإلكتروني" style="border-bottom: 1px solid #000; padding-bottom: 3px; margin-top: 5px;">
         @else
             <div style="height: 50px;"></div>
         @endif

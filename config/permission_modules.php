@@ -48,6 +48,7 @@ return [
         'reminders.*',
         'pwa.*', 'push.*',
         'impersonation.*',
+        'files.media', 'attachment.download',
         'uri:manifest.webmanifest', 'uri:sw.js',
     ],
 

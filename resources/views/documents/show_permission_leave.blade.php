@@ -251,7 +251,7 @@
                             margin: 5px auto 0;
                         ">
                             <img class="signature"
-                                src="{{ asset('public/storage/' . $document->sender->profile->signature_path) }}"
+                                src="{{ \App\Support\PublicStorage::url($document->sender->profile->signature_path) }}"
                                 alt="التوقيع الإلكتروني"
                                 style="
                                     height: 100%;
@@ -307,7 +307,7 @@
                                 @if ($reply->user->profile && $reply->user->profile->signature_path)
                                     <div class="text-right" style="margin: 0 0 8px 0;">
                                         <img class="signature"
-                                            src="{{ asset('public/storage/' . $reply->user->profile->signature_path) }}"
+                                            src="{{ \App\Support\PublicStorage::url($reply->user->profile->signature_path) }}"
                                             height="35" alt="التوقيع">
                                     </div>
                                 @endif
@@ -349,7 +349,7 @@
                                 <div class="col-md-6 col-lg-4">
                                     <div class="border p-3 rounded bg-light text-center">
                                         @if ($isImage)
-                                            <img src="{{ asset('public/storage/' . $attachment->file_path) }}"
+                                            <img src="{{ \App\Support\PublicStorage::url($attachment->file_path) }}"
                                                 class="img-fluid rounded mb-2"
                                                 style="max-height: 150px; object-fit: cover;"
                                                 alt="{{ $attachment->original_name }}">
@@ -364,7 +364,7 @@
                                         <div class="mt-2">
                                             <div class="d-flex justify-content-center gap-2">
                                                 <!-- زر العرض -->
-                                                <a href="{{ asset('public/storage/' . $attachment->file_path) }}"
+                                                <a href="{{ \App\Support\PublicStorage::url($attachment->file_path) }}"
                                                    class="btn btn-sm btn-outline-success" target="_blank">
                                                     <i class="fas fa-eye me-1"></i> 
                                                 </a>
@@ -424,7 +424,7 @@
                                                 <div class="col-12 col-md-6">
                                                     <div class="d-flex align-items-center p-2 border rounded bg-white">
                                                         @if ($isImage)
-                                                            <img src="{{ asset('public/storage/' . $attachment->file_path) }}"
+                                                            <img src="{{ \App\Support\PublicStorage::url($attachment->file_path) }}"
                                                                 class="me-2"
                                                                 style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;"
                                                                 alt="مرفق">
@@ -457,7 +457,7 @@
 
                                 @if ($reply->user->profile && $reply->user->profile->signature_path)
                                     <div class="text-center mt-2">
-                                        <img src="{{ asset('public/storage/' . $reply->user->profile->signature_path) }}"
+                                        <img src="{{ \App\Support\PublicStorage::url($reply->user->profile->signature_path) }}"
                                             height="50" alt="التوقيع"
                                             style="border-bottom: 1px solid #000; padding-bottom: 5px;">
                                     </div>

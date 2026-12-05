@@ -331,7 +331,7 @@
                             border: 1px solid #e8edf4;
                         ">
                             @if ($document->sender->profile && $document->sender->profile->signature_path)
-                                <img src="{{ asset('public/storage/' . $document->sender->profile->signature_path) }}"
+                                <img src="{{ \App\Support\PublicStorage::url($document->sender->profile->signature_path) }}"
                                     height="40" alt="التوقيع الإلكتروني"
                                     style="border-bottom: 2px solid #1a3c5e; padding-bottom: 5px; margin-bottom: 5px;">
                             @else
@@ -575,11 +575,11 @@
                                 <div class="col-md-6 col-lg-4">
                                     <div class="border p-3 rounded bg-light text-center h-100">
                                         @if ($isImage)
-                                            <img src="{{ asset('public/storage/' . $attachment->file_path) }}"
+                                            <img src="{{ \App\Support\PublicStorage::url($attachment->file_path) }}"
                                                 class="img-fluid rounded mb-2"
                                                 style="max-height: 150px; width: 100%; object-fit: cover; cursor: pointer;"
                                                 alt="{{ $attachment->original_name }}"
-                                                onclick="previewImage('{{ asset('public/storage/' . $attachment->file_path) }}')">
+                                                onclick="previewImage('{{ \App\Support\PublicStorage::url($attachment->file_path) }}')">
                                         @else
                                             <div class="mb-2">
                                                 <i class="fas {{ $icon }} fa-4x {{ $color }}"></i>
@@ -590,7 +590,7 @@
                                         </h6>
                                         <small class="text-muted">{{ number_format($attachment->size / 1024, 1) }} KB</small>
                                         <div class="d-flex justify-content-center gap-2 mt-2">
-                                            <a href="{{ asset('public/storage/' . $attachment->file_path) }}"
+                                            <a href="{{ \App\Support\PublicStorage::url($attachment->file_path) }}"
                                                class="btn btn-sm btn-outline-success" target="_blank">
                                                 <i class="fas fa-eye"></i>
                                             </a>
@@ -651,9 +651,9 @@
                                     <div class="col-md-6">
                                         <div class="d-flex align-items-center p-3 border rounded bg-light">
                                             @if ($isImage)
-                                                <img src="{{ asset('public/storage/' . $attachment->file_path) }}"
+                                                <img src="{{ \App\Support\PublicStorage::url($attachment->file_path) }}"
                                                     style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; cursor: pointer;"
-                                                    onclick="previewImage('{{ asset('public/storage/' . $attachment->file_path) }}')">
+                                                    onclick="previewImage('{{ \App\Support\PublicStorage::url($attachment->file_path) }}')">
                                             @else
                                                 <i class="fas {{ $icon }} fa-3x {{ $color }} me-3"></i>
                                             @endif
@@ -669,7 +669,7 @@
                                                 </small>
                                             </div>
                                             <div class="d-flex gap-1">
-                                                <a href="{{ asset('public/storage/' . $attachment->file_path) }}"
+                                                <a href="{{ \App\Support\PublicStorage::url($attachment->file_path) }}"
                                                    class="btn btn-sm btn-outline-success" target="_blank">
                                                     <i class="fas fa-eye"></i>
                                                 </a>

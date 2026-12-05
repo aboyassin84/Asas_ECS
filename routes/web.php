@@ -68,8 +68,8 @@ Route::middleware(['auth'])->group(function () {
         return view('documents.create');
     })->name('documents.create');
 
-// تحميل المرفقات
-Route::get('/download/{attachment}', [DocumentController::class, 'download'])->name('attachment.download');
+    Route::get('/download/{attachment}', [DocumentController::class, 'download'])->name('attachment.download');
+    Route::get('/media/{path}', [DocumentController::class, 'media'])->where('path', '.*')->name('files.media');
 
     // إشعارات غير مقروءة
     Route::get('/notifications/unread/count', function () {
