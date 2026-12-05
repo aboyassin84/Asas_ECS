@@ -62,15 +62,17 @@ namespace App\Http\Controllers\Documents;
         // توليد الرقم
         $serial = $this->generateDocumentNumber('صادر', 'GEN');
 
-        // إنشاء الوثيقة - إضافة CC
+        $recipients = array_values(array_unique(array_map('intval', $request->recipients)));
+        $ccRecipients = array_values(array_unique(array_map('intval', $request->cc_recipients ?? [])));
+
         $document = Document::create([
             'title' => $request->title,
             'type' => 'صادر',
             'document_number' => $serial,
             'sender_id' => Auth::id(),
             'recipient_type' => 'user',
-            'recipient_ids' => $request->recipients,
-            'cc_recipients' => $request->cc_recipients ?? [], // ← إضافة جديدة
+            'recipient_ids' => $recipients,
+            'cc_recipients' => $ccRecipients,
             'status' => 'مرسلة',
             'category' => 'عام',
             'department' => Auth::user()->department,
@@ -84,7 +86,7 @@ namespace App\Http\Controllers\Documents;
         SecureUpload::storeMany($request->file('attachments'), 'documents/' . date('Y/m'), $document->id);
 
         // إنشاء الإيصالات والإشعارات للمستلمين الأساسيين
-        foreach ($request->recipients as $userId) {
+        foreach ($recipients as $userId) {
             DocumentReceipt::create([
                 'document_id' => $document->id,
                 'user_id' => $userId,
@@ -106,7 +108,7 @@ namespace App\Http\Controllers\Documents;
         }
 
         // ↓↓↓ إضافة جديدة: إنشاء إشعارات وإيصالات لمستلمي CC ↓↓↓
-        foreach ($request->cc_recipients ?? [] as $userId) {
+        foreach ($ccRecipients as $userId) {
             DocumentReceipt::create([
                 'document_id' => $document->id,
                 'user_id' => $userId,
@@ -166,15 +168,36 @@ private function authorizeAccess(Document $document)
         abort(403, 'غير مصرح لك');
     }
 
-    $receipt = \App\Models\DocumentReceipt::firstOrCreate([
-        'document_id' => $document->id,
-        'user_id' => $userId,
-    ]);
+    if (\App\Support\Impersonation::active()) {
+        return;
+    }
 
-    $updates = [];
-    if (!$receipt->received_at) $updates['received_at'] = now();
-    if (!$receipt->read_at) $updates['read_at'] = now();
-    if (!empty($updates)) $receipt->update($updates);
+    if (! $isOriginalRecipient && ! $isCCRecipient) {
+        return;
+    }
+
+    try {
+        $receipt = \App\Models\DocumentReceipt::firstOrCreate(
+            [
+                'document_id' => $document->id,
+                'user_id' => $userId,
+            ],
+            [
+                'recipient_type' => $isOriginalRecipient ? 'to' : 'cc',
+            ]
+        );
+
+        $updates = [];
+        if (!$receipt->received_at) $updates['received_at'] = now();
+        if (!$receipt->read_at) $updates['read_at'] = now();
+        if (!empty($updates)) $receipt->update($updates);
+    } catch (\Throwable $e) {
+        \Illuminate\Support\Facades\Log::warning('memo receipt update skipped', [
+            'document_id' => $document->id,
+            'user_id' => $userId,
+            'error' => $e->getMessage(),
+        ]);
+    }
 
     $this->markNotificationsAsRead($userId, $document->id);
 }

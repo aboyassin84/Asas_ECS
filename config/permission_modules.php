@@ -56,7 +56,7 @@ return [
         'correspondence' => [
             'label' => 'المراسلات (وارد / صادر / CC)',
             'group' => 'المراسلات',
-            'actions' => ['create', 'update', 'print'],
+            'actions' => ['view', 'create', 'update', 'print'],
             'controllers' => ['DocumentController', 'ReplyController'],
             'routes' => [
                 'documents.inbox', 'documents.sent', 'documents.cc', 'documents.archive',

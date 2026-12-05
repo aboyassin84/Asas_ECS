@@ -107,21 +107,28 @@ class DocumentController extends Controller
 {
     $userId = Auth::id();
 
-    // ١. الوثائق المرسلة إليك كمستلم أساسي
+    // ١. الوثائق المرسلة إليك كمستلم أساسي (بما فيها ما أرسلته لنفسك)
     $documentIdsFromReceipts = DocumentReceipt::where('user_id', $userId)
-        ->where('recipient_type', 'to') 
+        ->where(function ($q) {
+            $q->where('recipient_type', 'to')
+                ->orWhereNull('recipient_type');
+        })
         ->pluck('document_id');
 
-    // ٢. الردود الموجهة إليك تحديدًا - مع تصحيح الشرط
+    $documentIdsAsRecipient = Document::whereJsonUser('recipient_ids', $userId)->pluck('id');
+
+    // ٢. الردود الموجهة إليك تحديدًا
     $documentIdsFromReplies = Reply::whereJsonUser('recipient_ids', $userId)
         ->where('user_id', '!=', $userId)
         ->pluck('document_id')
         ->unique();
 
-    $allDocumentIds = $documentIdsFromReceipts->merge($documentIdsFromReplies)->unique();
+    $allDocumentIds = $documentIdsFromReceipts
+        ->merge($documentIdsAsRecipient)
+        ->merge($documentIdsFromReplies)
+        ->unique();
 
     $query = Document::whereIn('id', $allDocumentIds)
-        ->where('sender_id', '!=', $userId) // ← تأكيد إضافي: ليست وثائقك
         ->with(['sender', 'receipts', 'replies', 'replies.user']);
 
     // فلتر التاريخ
@@ -209,18 +216,37 @@ private function authorizeAccess(Document $document)
         abort(403, 'غير مصرح لك');
     }
 
-    // تحديث إيصالات الاستلام
-    $receipt = \App\Models\DocumentReceipt::firstOrCreate([
-        'document_id' => $document->id,
-        'user_id' => $userId,
-    ]);
+    if (\App\Support\Impersonation::active()) {
+        return;
+    }
 
-    $updates = [];
-    if (!$receipt->received_at) $updates['received_at'] = now();
-    if (!$receipt->read_at) $updates['read_at'] = now();
-    if (!empty($updates)) $receipt->update($updates);
+    if (! $isOriginalRecipient && ! $isCCRecipient) {
+        return;
+    }
 
-    // تحديث الإشعارات
+    try {
+        $receipt = \App\Models\DocumentReceipt::firstOrCreate(
+            [
+                'document_id' => $document->id,
+                'user_id' => $userId,
+            ],
+            [
+                'recipient_type' => $isOriginalRecipient ? 'to' : 'cc',
+            ]
+        );
+
+        $updates = [];
+        if (!$receipt->received_at) $updates['received_at'] = now();
+        if (!$receipt->read_at) $updates['read_at'] = now();
+        if (!empty($updates)) $receipt->update($updates);
+    } catch (\Throwable $e) {
+        Log::warning('document receipt update skipped', [
+            'document_id' => $document->id,
+            'user_id' => $userId,
+            'error' => $e->getMessage(),
+        ]);
+    }
+
     $this->markNotificationsAsRead($userId, $document->id);
 }
 

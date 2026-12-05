@@ -26,9 +26,12 @@ Route::middleware(['auth'])->group(function () {
         return view('documents.show_default', compact('document'));
     })->name('documents.show.default');
     Route::get('/documents/show/return_to_work/{document}', [HrDocumentController::class, 'showReturnToWork'])->name('documents.show.return_to_work');
-    
-    // التوجيه العام لعرض أي وثيقة
-    Route::get('/documents/{document}', [DocumentController::class, 'show'])->name('documents.show');
+
+    Route::get('/documents/view/{document}', [DocumentController::class, 'show'])
+        ->whereNumber('document')
+        ->name('documents.show');
+    Route::get('/documents/{document}', [DocumentController::class, 'show'])
+        ->whereNumber('document');
 
     // ===================== إنشاء المذكرات =====================
     Route::get('/documents/memo/create', function () {

@@ -71,13 +71,12 @@ class Impersonation
         $actorId = $actor->id;
         $actorName = $actor->name;
 
-        Auth::login($target, false);
+        self::switchTo($target);
 
-        session([
+        session()->put([
             self::SESSION_ID => $actorId,
             self::SESSION_NAME => $actorName,
         ]);
-        session()->save();
 
         Log::info('Impersonation started (view only)', [
             'actor_id' => $actorId,
@@ -100,7 +99,7 @@ class Impersonation
         session()->forget([self::SESSION_ID, self::SESSION_NAME]);
 
         if ($actor) {
-            Auth::login($actor, false);
+            self::switchTo($actor);
         }
 
         Log::info('Impersonation stopped', [
@@ -109,5 +108,20 @@ class Impersonation
         ]);
 
         return $actor;
+    }
+
+    private static function switchTo(User $user): void
+    {
+        $guard = Auth::guard('web');
+
+        session()->put($guard->getName(), $user->getAuthIdentifier());
+
+        $passwordHash = $user->getAuthPassword();
+        if ($passwordHash) {
+            session()->put('password_hash_'.$guard->getName(), hash('sha256', $passwordHash));
+            session()->put('password_hash_web', hash('sha256', $passwordHash));
+        }
+
+        $guard->setUser($user);
     }
 }

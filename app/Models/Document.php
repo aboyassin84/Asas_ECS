@@ -62,6 +62,20 @@ class Document extends Model
         return $this->hasMany(DocumentReceipt::class);
     }
 
+    public function resolveRouteBinding($value, $field = null)
+    {
+        $field = $field ?? $this->getRouteKeyName();
+
+        return $this->newQuery()
+            ->where(function ($query) use ($field, $value) {
+                $query->where($field, $value);
+                if (! is_numeric($value)) {
+                    $query->orWhere('document_number', $value);
+                }
+            })
+            ->first();
+    }
+
     public function replies()
     {
         return $this->hasMany(Reply::class)->orderBy('created_at', 'asc');
