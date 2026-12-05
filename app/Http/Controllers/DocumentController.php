@@ -272,13 +272,25 @@ private function authorizeAccess(Document $document)
         return \App\Support\PublicStorage::response(
             $attachment->file_path,
             $attachment->original_name,
-            ! request()->boolean('inline')
+            ! request()->boolean('inline'),
+            $attachment->mime_type
         );
     }
 
     public function media(string $path): StreamedResponse
     {
-        return \App\Support\PublicStorage::response($path);
+        $path = \App\Support\PublicStorage::normalize($path);
+        $attachment = DocumentAttachment::query()
+            ->where('file_path', $path)
+            ->orWhere('file_path', 'like', '%/'.basename($path))
+            ->first();
+
+        return \App\Support\PublicStorage::response(
+            $path,
+            $attachment?->original_name,
+            false,
+            $attachment?->mime_type
+        );
     }
 
 

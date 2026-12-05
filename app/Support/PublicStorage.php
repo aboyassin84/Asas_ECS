@@ -47,18 +47,40 @@ class PublicStorage
         return null;
     }
 
-    public static function response(?string $path, ?string $downloadName = null, bool $asAttachment = false): StreamedResponse
+    public static function mimeFor(?string $path, ?string $fallback = null): string
+    {
+        $ext = strtolower((string) pathinfo((string) $path, PATHINFO_EXTENSION));
+
+        return match ($ext) {
+            'pdf' => 'application/pdf',
+            'jpg', 'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
+            'bmp' => 'image/bmp',
+            'svg' => 'image/svg+xml',
+            'doc' => 'application/msword',
+            'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'xls' => 'application/vnd.ms-excel',
+            'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            default => $fallback ?: 'application/octet-stream',
+        };
+    }
+
+    public static function response(?string $path, ?string $downloadName = null, bool $asAttachment = false, ?string $mime = null): StreamedResponse
     {
         $found = self::diskPath($path);
         abort_if($found === null, 404, 'الملف غير موجود');
 
         [$disk, $file] = $found;
-        $name = $downloadName ?: basename($found[1]);
+        $name = str_replace(['"', "\r", "\n"], '', $downloadName ?: basename($file));
+        $mime = $mime ?: self::mimeFor($name) ?: self::mimeFor($file);
+        $disposition = $asAttachment ? 'attachment' : 'inline';
 
-        if ($asAttachment) {
-            return Storage::disk($disk)->download($file, $name);
-        }
-
-        return Storage::disk($disk)->response($file, $name);
+        return Storage::disk($disk)->response($file, $name, [
+            'Content-Type' => $mime,
+            'Content-Disposition' => $disposition.'; filename="'.$name.'"',
+            'X-Content-Type-Options' => 'nosniff',
+        ], $disposition);
     }
 }

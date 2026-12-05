@@ -36,7 +36,7 @@
                                                 <div class="text-truncate">{{ $attachment->original_name }}</div>
                                                 <small class="text-muted">{{ number_format($attachment->size / 1024, 1) }} KB</small>
                                             </div>
-                                            <a href="{{ \App\Support\PublicStorage::url($attachment->file_path) }}" class="btn btn-sm btn-outline-success" target="_blank">
+                                            <a href="{{ route('attachment.download', $attachment) }}?inline=1" class="btn btn-sm btn-outline-success" target="_blank">
                                                 <i class="fas fa-eye"></i>
                                             </a>
                                             <a href="{{ route('attachment.download', $attachment->id) }}" class="btn btn-sm btn-outline-primary">

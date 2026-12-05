@@ -590,7 +590,7 @@
                                         </h6>
                                         <small class="text-muted">{{ number_format($attachment->size / 1024, 1) }} KB</small>
                                         <div class="d-flex justify-content-center gap-2 mt-2">
-                                            <a href="{{ \App\Support\PublicStorage::url($attachment->file_path) }}"
+                                            <a href="{{ route('attachment.download', $attachment) }}?inline=1"
                                                class="btn btn-sm btn-outline-success" target="_blank">
                                                 <i class="fas fa-eye"></i>
                                             </a>
@@ -669,7 +669,7 @@
                                                 </small>
                                             </div>
                                             <div class="d-flex gap-1">
-                                                <a href="{{ \App\Support\PublicStorage::url($attachment->file_path) }}"
+                                                <a href="{{ route('attachment.download', $attachment) }}?inline=1"
                                                    class="btn btn-sm btn-outline-success" target="_blank">
                                                     <i class="fas fa-eye"></i>
                                                 </a>
